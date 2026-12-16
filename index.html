@@ -134,6 +134,17 @@ section.know { padding: 10px 0 30px; }
 .slide img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
 .slide figcaption { margin-top: 10px; font-weight: 600; }
 .slide-nav { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; }
+.zoom { display: block; position: relative; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.zoom-hint { position: absolute; right: 12px; bottom: 12px; background: rgba(15,27,48,.85); color: #fff; font-size: 13px;
+  font-weight: 700; padding: 6px 10px; border-radius: 8px; }
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(8,12,24,.92); display: flex; flex-direction: column; }
+.lightbox[hidden] { display: none; }
+.lb-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #fff; font-weight: 650; flex-wrap: wrap; }
+.lb-bar #lb-caption { flex: 1; min-width: 12em; }
+.lb-buttons { display: flex; gap: 8px; }
+.lb-body { flex: 1; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 0 16px 16px; }
+.lb-body img { max-width: 100%; height: auto; border-radius: 10px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+@media (max-width: 640px) { .lb-body img { max-width: none; width: 1280px; } }   /* a phone scrolls across the real size */
 button.btn { font: inherit; font-weight: 650; font-size: 14px; cursor: pointer; }
 
 /* every link */
@@ -441,7 +452,10 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
         <span class="count" id="count" aria-live="polite"></span>
       </div>
       <figure class="slide">
+        <button class="zoom" id="zoom" type="button" aria-label="Show this screen full size">
         <img id="slide" src="shots/see-the-project-portfolio.jpg" width="1100" height="593" alt="">
+        <span class="zoom-hint" aria-hidden="true">⤢ Full screen</span>
+        </button>
         <figcaption id="caption"></figcaption>
       </figure>
       <div class="slide-nav">
@@ -504,6 +518,18 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
 </section>
 </main>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="A screen of EA Explorer, full size" hidden>
+  <div class="lb-bar">
+    <span id="lb-caption"></span>
+    <span class="lb-buttons">
+      <button class="btn" id="lb-prev" type="button" aria-label="The previous screen">‹</button>
+      <button class="btn" id="lb-next" type="button" aria-label="The next screen">›</button>
+      <button class="btn primary" id="lb-close" type="button">Close ✕</button>
+    </span>
+  </div>
+  <div class="lb-body" id="lb-body"><img id="lb-img" alt=""></div>
+</div>
+
 <footer>
   <div class="wrap">
     <span>EA Explorer is free and open source (AGPL-3.0). ArchiMate and TOGAF are registered trademarks of The Open Group.</span>
@@ -561,6 +587,26 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
     if (Math.abs(dx) > 40) show(dx < 0 ? at + 1 : at - 1);
   });
   show(0);
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img");
+  function full(n) {
+    show(n);
+    lbImg.src = SHOTS[at].src.replace("shots/", "shots/full/"); lbImg.alt = SHOTS[at].caption;
+    document.getElementById("lb-caption").textContent = SHOTS[at].caption + "  (" + (at + 1) + " of " + SHOTS.length + ")";
+  }
+  function openLb() { full(at); lb.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("lb-close").focus(); }
+  function closeLb() { lb.hidden = true; document.body.style.overflow = ""; document.getElementById("zoom").focus(); }
+  document.getElementById("zoom").addEventListener("click", openLb);
+  document.getElementById("lb-close").addEventListener("click", closeLb);
+  document.getElementById("lb-prev").addEventListener("click", function () { full(at - 1); });
+  document.getElementById("lb-next").addEventListener("click", function () { full(at + 1); });
+  lb.addEventListener("click", function (ev) { if (ev.target === lb || ev.target.id === "lb-body") closeLb(); });
+  document.addEventListener("keydown", function (ev) {
+    if (lb.hidden) return;
+    if (ev.key === "Escape") closeLb();
+    if (ev.key === "ArrowLeft") full(at - 1);
+    if (ev.key === "ArrowRight") full(at + 1);
+    ev.stopImmediatePropagation();
+  }, true);
   // the videos: YouTube's player (its no-cookie address) only once play is pressed
   document.querySelectorAll(".play").forEach(function (b) {
     b.addEventListener("click", function () {
