@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EA Explorer: enterprise architecture you run yourself</title>
-<meta name="description" content="EA Explorer is a free, open-source enterprise architecture platform you run yourself: ArchiMate 4, the TOGAF ADM, a governed repository, reports and your own AI through MCP.">
+<meta name="description" content="EA Explorer is an open-source enterprise architecture platform you run yourself: ArchiMate 4, the TOGAF ADM, a governed repository, reports and your own AI through MCP.">
 <meta property="og:title" content="EA Explorer: enterprise architecture you run yourself">
-<meta property="og:description" content="Free and open source: ArchiMate 4, the TOGAF ADM, a governed repository, 154 reports and your own AI through MCP.">
+<meta property="og:description" content="Open source: ArchiMate 4, the TOGAF ADM, a governed repository, 154 reports and your own AI through MCP.">
 <meta property="og:image" content="https://raw.githubusercontent.com/gauravvermaea/EA-Explorer/main/docs/images/github-banner.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
@@ -54,6 +54,17 @@ header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srg
 .skin select { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px; font: inherit; }
 
 /* the opening */
+.why { background: var(--accent); color: var(--btn-ink, #fff); padding: 12px 0; font-size: 16px; font-weight: 600; text-align: center; line-height: 1.45; }
+.why p { margin: 0; }
+section.case { padding: 44px 0 4px; }
+.case-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.case-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+.case-item h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.case-item .pain { margin: 0; color: var(--quiet); font-size: 15px; }
+.case-item .answer { margin: auto 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; }
+.case-item .answer b { color: var(--accent); }
+@media (max-width: 1000px) { .case-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .case-grid { grid-template-columns: 1fr; } }
 .hero { padding: 56px 0 40px; background: linear-gradient(180deg, var(--bg2), var(--bg)); }
 .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
 .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 700; color: var(--accent); margin: 0 0 10px; }
@@ -212,25 +223,56 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
 </header>
 
 <main id="top">
+<section class="why" aria-label="Why EA Explorer exists">
+  <div class="wrap"><p>Boards approve change they cannot see. EA Explorer shows how strategy, business and technology connect, before the decision.</p></div>
+</section>
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="kicker">Free and open source</p>
+      <p class="kicker">Open source enterprise architecture</p>
       <h1>Enterprise architecture you run yourself</h1>
       <p class="lead">One repository for your capabilities, value streams, processes, applications, data and technology:
-        ArchiMate 4 and the TOGAF ADM built in, governed like code, with reports, projects and your own AI.
-        No charge per user, per object or per module.</p>
+        ArchiMate 4 and the TOGAF ADM built in, governed like code, with reports, projects and your own AI.</p>
     </div>
     <div class="side">
       <div class="stats">
         <div class="stat"><b>154</b><span>Reports and dashboards</span></div>
         <div class="stat"><b>58</b><span>Standard views</span></div>
         <div class="stat"><b>19</b><span>Kinds of project</span></div>
-        <div class="stat"><b>80</b><span>Free tutorials</span></div>
+        <div class="stat"><b>80</b><span>Tutorials</span></div>
       </div>
       <ul class="pills">
         <li>ArchiMate 4</li><li>TOGAF ADM</li><li>AI through MCP</li><li>AGPL-3.0</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="case" aria-labelledby="case">
+  <div class="wrap">
+    <h2 id="case">The business case</h2>
+    <p class="sub">Every organisation changes. Few can see what a change will touch before they commit to it.</p>
+    <div class="case-grid">
+      <article class="case-item">
+        <h3>Change is funded blind</h3>
+        <p class="pain">Investments are approved without seeing which capabilities, processes, systems and data they affect.</p>
+        <p class="answer"><b>EA Explorer</b> keeps one governed picture of the enterprise, from strategy to technology, and shows the impact before the decision.</p>
+      </article>
+      <article class="case-item">
+        <h3>Duplication and risk stay hidden</h3>
+        <p class="pain">Overlapping applications, unsupported technology and data no one owns are found late, after the damage.</p>
+        <p class="answer"><b>EA Explorer</b> brings them to the surface in heat maps, quality checks and reports anyone can read.</p>
+      </article>
+      <article class="case-item">
+        <h3>Strategy is lost in delivery</h3>
+        <p class="pain">What the board agreed and what gets built drift apart, and nobody can show where.</p>
+        <p class="answer"><b>EA Explorer</b> runs projects through the TOGAF ADM, with reviews, sign-offs and a trail from each goal to what was built.</p>
+      </article>
+      <article class="case-item">
+        <h3>Knowledge walks out of the door</h3>
+        <p class="pain">The estate lives in slides, spreadsheets and the heads of a few people.</p>
+        <p class="answer"><b>EA Explorer</b> keeps it in one lasting repository your teams and your own AI can ask questions of.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -486,7 +528,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
 <section class="all" aria-labelledby="links">
   <div class="wrap">
     <h2 id="links">Everything in one place</h2>
-    <p class="sub">Free to read, free to use, free to change.</p>
+    <p class="sub">Open to read, to use and to change.</p>
     <div class="cols">
       <div><h4>Try and install</h4><ul>
         <li><a href="https://gauravvermaea.github.io/EA-Explorer/lab.html">The Lab</a></li>
@@ -532,7 +574,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
 
 <footer>
   <div class="wrap">
-    <span>EA Explorer is free and open source (AGPL-3.0). ArchiMate and TOGAF are registered trademarks of The Open Group.</span>
+    <span>EA Explorer is open source (AGPL-3.0). ArchiMate and TOGAF are registered trademarks of The Open Group.</span>
     <a href="https://github.com/gauravvermaea/EA-Explorer">github.com/gauravvermaea/EA-Explorer</a>
   </div>
 </footer>
@@ -552,7 +594,8 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
   // a look inside: previous and next (also the arrow keys and a swipe), the next one loaded ahead
   var SHOTS = [
     {"src": "shots/see-the-project-portfolio.jpg", "caption": "Architecture work: every project at a glance"},
-    {"src": "shots/follow-the-adm-phases.jpg", "caption": "Projects that follow the TOGAF ADM, phase by phase"},
+    {"src": "shots/follow-the-adm-phases.jpg", "caption": "The TOGAF ADM cycle at the heart of every project"},
+    {"src": "shots/colour-a-view-as-a-heat-map.jpg", "caption": "Heat maps: where the risk, cost and duplication are"},
     {"src": "shots/fill-in-the-business-model-canvas.jpg", "caption": "The Business Model Canvas, current and target, kept with the project"},
     {"src": "shots/design-an-operating-model.jpg", "caption": "Operating models: today and the target, with the gaps between them"},
     {"src": "shots/make-a-gap-analysis.jpg", "caption": "Gap analysis between a baseline and a target model"},
