@@ -4,18 +4,21 @@ The one-page website for [EA Explorer](https://github.com/gauravvermaea/EA-Explo
 architecture platform you run yourself. It is plain HTML and CSS with a few lines of JavaScript: no build, no framework,
 nothing to install.
 
-- `index.html`: the whole page (its styles and script inside it).
+- `index.html`: the home page (its styles and script inside it).
+- `stories.html`: the success stories, a page of its own (the same look and theme), opened from "Success stories" in the top bar.
 - `assets/`: the logo.
 - `shots/`: the screens shown in "A look inside" (from EA Explorer's documentation, the version line painted out).
 - `.nojekyll`: tells GitHub Pages to publish the files as they are.
 
 ## What is on it
 
-- The top bar: Documentation, Launch the Lab, Deploy, Managed hosting (LinkedIn), and the theme picker: the
+- The top bar: Documentation, Launch the Lab, Deploy, Success stories, Managed hosting (LinkedIn), and the theme picker: the
   documentation website's themes (EA Explorer's own), High contrast unless the visitor chose another there or here.
 - Watch it: "EA Explorer in two minutes" and the story (Northwind Insurance), played from YouTube only when pressed.
 - Six cards that turn over when clicked or tapped (or with Enter): Models; Projects on the ADM; Easy to run; Hosting and
   the Lab; Templates and industry packs; Your own AI.
+- Success stories (stories.html, its own page): Djubo, Edumarshal and Citta by name, five unnamed clients (insurance, telecoms, two in pharma,
+  a bank), and five cards marked Example (the kind of work EA Explorer supports, not client engagements).
 - Managed service and hosting; "A look inside": 10 screens with Previous and Next (also the arrow keys and a swipe);
   "Want to know more?" (Documentation) and "Let's talk" (Connect, LinkedIn).
 - Every link: the Lab, the deploy page, the documentation, How do I, tutorials, printed guides, videos, YouTube and the
