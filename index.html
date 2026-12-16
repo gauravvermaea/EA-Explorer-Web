@@ -395,13 +395,13 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
         <div class="inner">
           <div class="face front">
             <div class="icon" aria-hidden="true">☁️</div>
-            <h3>Hosting and the Lab</h3>
-            <p>Run it where you choose, or try it in your browser first with nothing to install.</p>
-            <ul><li>The Lab: your own copy, in your browser</li><li>A laptop, a server or your cloud</li><li>Or hosted and looked after for you</li></ul>
+            <h3>Try it: the Lab</h3>
+            <p>Try it in your browser first, with nothing to install: your own copy, with sample data, in minutes.</p>
+            <ul><li>Your own copy, in your browser</li><li>Sample models and projects included</li><li>Then run it your way, or have it run for you</li></ul>
             <span class="more">More ↻</span>
           </div>
           <div class="face back">
-            <h3>Where it runs</h3>
+            <h3>The Lab and beyond</h3>
             <ul>
               <li><b>The Lab</b>: EA Explorer in GitHub Codespaces, started from the latest release, sample data included.</li>
               <li><b>Your own</b>: the deploy page writes the install script for a laptop, one server, any server over SSH, or AWS and Azure.</li>
@@ -467,6 +467,85 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <div class="links">
               <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/connect-your-ai-assistant.html">Connect your AI</a>
               <a href="https://github.com/gauravvermaea/EA-Explorer">GitHub</a>
+              <span class="turn-back" aria-hidden="true">↺ Back</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" role="button" tabindex="0" aria-pressed="false">
+        <div class="inner">
+          <div class="face front">
+            <div class="icon" aria-hidden="true">🏢</div>
+            <h3>Enterprise ready</h3>
+            <p>What an enterprise needs before it says yes: single sign-on, roles from your directory, and security you can show an auditor.</p>
+            <ul><li>Single sign-on, multi-factor sign-in</li><li>Roles from your directory groups</li><li>Backups, disaster recovery, audit trail</li></ul>
+            <span class="more">More ↻</span>
+          </div>
+          <div class="face back">
+            <h3>Enterprise in depth</h3>
+            <ul>
+              <li><b>Single sign-on</b>: Keycloak signs people in against your directory or identity provider (Active Directory, LDAP, SAML or OpenID Connect); multi-factor sign-in for admins or everyone.</li>
+              <li><b>Access</b>: layered roles for the installation, each model and each project; directory groups mapped to roles, so nobody grants access by hand.</li>
+              <li><b>Security</b>: an IP allow list, your own certificate, secrets rotated on a schedule and never shown, a break-glass sign-in.</li>
+              <li><b>Resilience</b>: scheduled backups checked by restoring them, a second site for disaster recovery, a monthly drill.</li>
+              <li><b>Accountability</b>: every change committed with who and why, a change log, sign-offs with evidence, and a log of every AI action.</li>
+            </ul>
+            <div class="links">
+              <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/index.html">Security how-tos</a>
+              <a href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed service</a>
+              <span class="turn-back" aria-hidden="true">↺ Back</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" role="button" tabindex="0" aria-pressed="false">
+        <div class="inner">
+          <div class="face front">
+            <div class="icon" aria-hidden="true">🖥️</div>
+            <h3>Hosting options</h3>
+            <p>Run it where your data must live: your own data centre, your cloud, or one laptop for a single architect.</p>
+            <ul><li>Your data centre: one server or several</li><li>Your cloud: AWS or Azure</li><li>EA Explorer Lite: one user, on Windows</li></ul>
+            <span class="more">More ↻</span>
+          </div>
+          <div class="face back">
+            <h3>Where it can run</h3>
+            <ul>
+              <li><b>Data centre</b>: on your own servers with Docker: one server, or several reached over SSH; the deploy page writes the install script.</li>
+              <li><b>Cloud</b>: in your own AWS or Azure account, sized for you; your data stays in your tenancy.</li>
+              <li><b>Lite</b>: a single-user version for Windows, in the system tray, for an architect working alone.</li>
+              <li><b>Managed</b>: installed and looked after on your servers or cloud, or hosted for you, with backups, upgrades and monitoring.</li>
+            </ul>
+            <div class="links">
+              <a href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy</a>
+              <a href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting</a>
+              <span class="turn-back" aria-hidden="true">↺ Back</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" role="button" tabindex="0" aria-pressed="false">
+        <div class="inner">
+          <div class="face front">
+            <div class="icon" aria-hidden="true">🔌</div>
+            <h3>Connectors</h3>
+            <p>Your repository fed by the systems you already have: configuration, service management, HR and finance data flow in on a schedule, and the architecture flows back out.</p>
+            <ul><li>Connect to your existing sources</li><li>Build your own connector with the kit</li><li>OData, REST, webhooks and Excel</li></ul>
+            <span class="more">More ↻</span>
+          </div>
+          <div class="face back">
+            <h3>Connectors in depth</h3>
+            <ul>
+              <li><b>In</b>: files dropped in a delivery folder, pushes over REST, OData feeds from other systems, Excel and CSV in a published format; each reviewed before it loads.</li>
+              <li><b>Your own connector</b>: a small program, or a job in your integration platform, reads any source and writes the published format; a Python kit and sample files show how.</li>
+              <li><b>Out</b>: OData feeds for Power BI and Excel, the REST API, and webhooks when something happens.</li>
+              <li><b>Safe to run again</b>: matched by type and name, so the same data twice changes nothing; the source can be the authority for the fields it owns.</li>
+            </ul>
+            <div class="links">
+              <a href="https://gauravvermaea.github.io/EA-Explorer/integrate/overview.html">Integrate</a>
+              <a href="https://gauravvermaea.github.io/EA-Explorer/integrate/build-a-connector.html">Build a connector</a>
               <span class="turn-back" aria-hidden="true">↺ Back</span>
             </div>
           </div>
