@@ -5,16 +5,18 @@ architecture platform you run yourself. It is plain HTML and CSS with a few line
 nothing to install.
 
 - `index.html`: the whole page (its styles and script inside it).
-- `assets/`: the logo and the screenshot.
+- `assets/`: the logo.
+- `shots/`: the screens shown in "A look inside" (from EA Explorer's documentation, the version line painted out).
 - `.nojekyll`: tells GitHub Pages to publish the files as they are.
 
 ## What is on it
 
-- The top bar: Launch the Lab, Deploy, Managed hosting (LinkedIn), and the skin picker (Midnight, Daylight, Forest,
-  Sunset, Graphite; the choice is kept in the visitor's browser only).
+- The top bar: Documentation, Launch the Lab, Deploy, Managed hosting (LinkedIn), and the theme picker: the
+  documentation website's themes (EA Explorer's own), Standard (light) unless the visitor chose another there or here.
 - Six cards that turn over when clicked or tapped (or with Enter): Models; Projects on the ADM; Easy to run; Hosting and
   the Lab; Templates and industry packs; Your own AI.
-- Managed service and hosting, "Want to know more?" (the main website) and "Let's talk" (LinkedIn).
+- Managed service and hosting; "A look inside": 15 screens with Previous and Next (also the arrow keys and a swipe);
+  "Want to know more?" (the main website) and "Let's talk" (LinkedIn).
 - Every link: the Lab, the deploy page, the documentation, How do I, tutorials, printed guides, videos, YouTube and the
   GitHub repositories.
 
