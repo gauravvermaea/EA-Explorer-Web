@@ -605,8 +605,15 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
     {"src": "shots/use-an-industry-pack.jpg", "caption": "The model library: reference models and industry packs"},
     {"src": "shots/see-the-health-of-every-part.jpg", "caption": "System admin: the health of every part"}
   ];
-  var at = 0, img = document.getElementById("slide");
+  var at = 0, step = 1, img = document.getElementById("slide");
+  // a picture not there yet (taken by eax site shots --website) is left out, not shown broken
+  img.addEventListener("error", function () {
+    if (SHOTS.length < 2) return;
+    SHOTS.splice(at, 1);
+    show(step > 0 ? at : at - 1);
+  });
   function show(n) {
+    step = n < at ? -1 : 1;
     at = (n + SHOTS.length) % SHOTS.length;
     img.src = SHOTS[at].src; img.alt = SHOTS[at].caption;
     document.getElementById("caption").textContent = SHOTS[at].caption;
