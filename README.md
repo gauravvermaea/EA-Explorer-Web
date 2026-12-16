@@ -12,7 +12,7 @@ nothing to install.
 ## What is on it
 
 - The top bar: Documentation, Launch the Lab, Deploy, Managed hosting (LinkedIn), and the theme picker: the
-  documentation website's themes (EA Explorer's own), Standard (light) unless the visitor chose another there or here.
+  documentation website's themes (EA Explorer's own), High contrast unless the visitor chose another there or here.
 - Six cards that turn over when clicked or tapped (or with Enter): Models; Projects on the ADM; Easy to run; Hosting and
   the Lab; Templates and industry packs; Your own AI.
 - Managed service and hosting; "A look inside": 15 screens with Previous and Next (also the arrow keys and a swipe);

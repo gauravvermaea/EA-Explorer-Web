@@ -10,11 +10,11 @@
 <meta property="og:image" content="https://raw.githubusercontent.com/gauravvermaea/EA-Explorer/main/docs/images/github-banner.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
-/* the themes: the documentation website's (the application's own, services/api/eax/branding_themes), Standard (light)
+/* the themes: the documentation website's (the application's own, services/api/eax/branding_themes), High contrast
    unless the visitor chose another there or here (the same choice, kept in the browser as eax-site-theme) */
-:root, html[data-theme="standard"] { --ink: #1d2733; --quiet: #5b6775; --line: #d9dee5; --bg: #f6f7f9; --card: #ffffff; --accent: #1f5fb8; --accent-soft: #e8f0fb; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="standard"] { --ink: #1d2733; --quiet: #5b6775; --line: #d9dee5; --bg: #f6f7f9; --card: #ffffff; --accent: #1f5fb8; --accent-soft: #e8f0fb; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
 html[data-theme="dark"] { --ink: #e4e8ed; --quiet: #a5afba; --line: #3a434d; --bg: #161b21; --card: #1f262e; --accent: #6ea8f7; --accent-soft: #1e3352; --ok: #6cc788; --bad: #f2867e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color-scheme: dark; --btn-ink: #10151b; }
-html[data-theme="high-contrast"] { --ink: #000000; --quiet: #1a1a1a; --line: #000000; --bg: #ffffff; --card: #ffffff; --accent: #0033a0; --accent-soft: #dfe7ff; --ok: #005a1e; --bad: #9c0000; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+:root, html[data-theme="high-contrast"] { --ink: #000000; --quiet: #1a1a1a; --line: #000000; --bg: #ffffff; --card: #ffffff; --accent: #0033a0; --accent-soft: #dfe7ff; --ok: #005a1e; --bad: #9c0000; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
 html[data-theme="corporate"] { --ink: #2b2f33; --quiet: #646b73; --line: #d4d7db; --bg: #f2f2f0; --card: #fcfcfb; --accent: #3d5a73; --accent-soft: #e6ecf1; --ok: #3f6b4a; --bad: #8f3a34; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
 html[data-theme="blue"] { --ink: #172033; --quiet: #5b6775; --line: #d3dcec; --bg: #f4f7fd; --card: #ffffff; --accent: #1a56db; --accent-soft: #e1ebfd; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
 html[data-theme="red"] { --ink: #2a1a19; --quiet: #5b6775; --line: #ead6d3; --bg: #fbf6f5; --card: #ffffff; --accent: #b42318; --accent-soft: #fde8e6; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
@@ -29,6 +29,7 @@ html[data-theme="graphite"] { --ink: #1c2128; --quiet: #5b6775; --line: #d4d8de;
 html[data-theme="navy"] { --ink: #141c2b; --quiet: #5b6775; --line: #d0d7e3; --bg: #f2f4f8; --card: #ffffff; --accent: #16325c; --accent-soft: #e2e8f2; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
 html[data-theme="sand"] { --ink: #2b2318; --quiet: #5b6775; --line: #e5d9c8; --bg: #faf6f0; --card: #fffdf9; --accent: #8a5a2b; --accent-soft: #f3e9dc; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
 html[data-theme="high-contrast"] a { text-decoration: underline; }
+html[data-theme="high-contrast"] a.btn, html[data-theme="high-contrast"] a.brand { text-decoration: none; }
 html { --card2: color-mix(in srgb, var(--card) 82%, var(--accent-soft)); --bg2: color-mix(in srgb, var(--bg) 70%, var(--accent-soft)); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -89,6 +90,7 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01e
 .face li b { color: var(--ink); }
 .more { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--accent); }
 .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.turn-back { margin-left: auto; align-self: center; font-size: 13px; font-weight: 700; color: var(--accent); padding: 6px 4px; }
 .links a { font-size: 13px; font-weight: 650; text-decoration: none; padding: 6px 10px; border-radius: 6px; background: var(--accent-soft); border: 1px solid var(--line); color: var(--ink); }
 
 /* managed hosting */
@@ -207,7 +209,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
 <section class="cards" aria-labelledby="what">
   <div class="wrap">
     <h2 id="what">What it does</h2>
-    <p class="sub">Tap or click a card to turn it over.</p>
+    <p class="sub">Tap or click a card to turn it over, and again to turn it back.</p>
     <div class="grid">
 
       <div class="flip" role="button" tabindex="0" aria-pressed="false">
@@ -232,6 +234,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <div class="links">
               <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/index.html">How do I</a>
               <a href="https://gauravvermaea.github.io/EA-Explorer/tutorials/index.html">Tutorials</a>
+              <span class="turn-back" aria-hidden="true">↺ Back</span>
             </div>
           </div>
         </div>
@@ -259,6 +262,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <div class="links">
               <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/index.html">How do I</a>
               <a href="https://gauravvermaea.github.io/EA-Explorer/printed-guides/index.html">Printed guides</a>
+              <span class="turn-back" aria-hidden="true">↺ Back</span>
             </div>
           </div>
         </div>
@@ -286,6 +290,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <div class="links">
               <a href="https://gauravvermaea.github.io/EA-Explorer/install/index.html">Install and run</a>
               <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/index.html">How do I</a>
+              <span class="turn-back" aria-hidden="true">↺ Back</span>
             </div>
           </div>
         </div>
@@ -312,6 +317,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
               <a href="https://gauravvermaea.github.io/EA-Explorer/lab.html">Launch the Lab</a>
               <a href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy</a>
               <a href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting</a>
+              <span class="turn-back" aria-hidden="true">↺ Back</span>
             </div>
           </div>
         </div>
@@ -338,6 +344,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <div class="links">
               <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/use-an-industry-pack.html">Industry packs</a>
               <a href="https://gauravvermaea.github.io/EA-Explorer/tutorials/index.html">Tutorials</a>
+              <span class="turn-back" aria-hidden="true">↺ Back</span>
             </div>
           </div>
         </div>
@@ -365,6 +372,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <div class="links">
               <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/connect-your-ai-assistant.html">Connect your AI</a>
               <a href="https://github.com/gauravvermaea/EA-Explorer">GitHub</a>
+              <span class="turn-back" aria-hidden="true">↺ Back</span>
             </div>
           </div>
         </div>
@@ -458,12 +466,12 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
 
 <script>
 (function () {
-  // the theme: the documentation website's choice when there is one (the same key, the same site), else Standard (light)
+  // the theme: the documentation website's choice when there is one (the same key, the same site), else High contrast
   var pick = document.getElementById("theme");
   var saved = null;
   try { saved = localStorage.getItem("eax-site-theme"); } catch (e) { saved = null; }
   function use(t) { document.documentElement.setAttribute("data-theme", t); pick.value = t; }
-  use(saved && pick.querySelector('option[value="' + saved + '"]') ? saved : "standard");
+  use(saved && pick.querySelector('option[value="' + saved + '"]') ? saved : "high-contrast");
   pick.addEventListener("change", function () {
     use(pick.value);
     try { localStorage.setItem("eax-site-theme", pick.value); } catch (e) { /* a browser that keeps nothing */ }
@@ -519,6 +527,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
     }
     card.addEventListener("click", function (ev) { if (!ev.target.closest("a")) turn(); });
     card.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && card.classList.contains("on")) { turn(); return; }
       if ((ev.key === "Enter" || ev.key === " ") && !ev.target.closest("a")) { ev.preventDefault(); turn(); }
     });
   });
