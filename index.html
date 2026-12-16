@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EA Explorer: enterprise architecture you run yourself</title>
+<meta name="description" content="EA Explorer is a free, open-source enterprise architecture platform you run yourself: ArchiMate 4, the TOGAF ADM, a governed repository, reports and your own AI through MCP.">
+<meta property="og:title" content="EA Explorer: enterprise architecture you run yourself">
+<meta property="og:description" content="Free and open source: ArchiMate 4, the TOGAF ADM, a governed repository, 154 reports and your own AI through MCP.">
+<meta property="og:image" content="https://raw.githubusercontent.com/gauravvermaea/EA-Explorer/main/docs/images/github-banner.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+/* the skins: each a set of colours (chosen at the top right, kept in this browser) */
+:root, [data-skin="midnight"] {
+  --bg: #0f1b30; --bg2: #16274a; --card: #1b2f55; --card2: #22396a; --ink: #f2f6fc; --soft: #b9c7de;
+  --accent: #5aa9ff; --accent-ink: #06203f; --line: #2c4677; --chip: #23406f;
+}
+[data-skin="daylight"] {
+  --bg: #f6f7f9; --bg2: #e8edf5; --card: #ffffff; --card2: #f1f5fb; --ink: #151b26; --soft: #4a5568;
+  --accent: #2563d7; --accent-ink: #ffffff; --line: #d6deea; --chip: #e3ebf8;
+}
+[data-skin="forest"] {
+  --bg: #0f231c; --bg2: #163327; --card: #1b3d2f; --card2: #234b3a; --ink: #eef7f1; --soft: #b5d0c1;
+  --accent: #4fd18b; --accent-ink: #072414; --line: #2e5a46; --chip: #24503d;
+}
+[data-skin="sunset"] {
+  --bg: #2a1424; --bg2: #3a1b31; --card: #47223b; --card2: #562a48; --ink: #fff3f0; --soft: #e5c3c8;
+  --accent: #ff9a5c; --accent-ink: #3a1205; --line: #6a3557; --chip: #5d2c4c;
+}
+[data-skin="graphite"] {
+  --bg: #17181b; --bg2: #202226; --card: #26292e; --card2: #2e3238; --ink: #f1f2f4; --soft: #b4b8c0;
+  --accent: #e6e8eb; --accent-ink: #17181b; --line: #3a3e45; --chip: #33373e;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; background: var(--bg);
+  color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+/* the top bar */
+header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 20px; }
+.brand img { width: 32px; height: 32px; }
+.spacer { flex: 1; }
+.btn { display: inline-block; padding: 9px 14px; border-radius: 8px; font-weight: 650; font-size: 14px; text-decoration: none;
+  border: 1px solid var(--line); color: var(--ink); background: var(--card); white-space: nowrap; }
+.btn:hover { filter: brightness(1.12); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.linkedin { background: #0a66c2; color: #fff; border-color: #0a66c2; }
+.skin { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--soft); }
+.skin select { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px; font: inherit; }
+
+/* the opening */
+.hero { padding: 56px 0 28px; background: linear-gradient(180deg, var(--bg2), var(--bg)); }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+.kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 700; color: var(--accent); margin: 0 0 10px; }
+h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.02em; }
+.lead { font-size: 18px; color: var(--soft); margin: 0 0 22px; max-width: 34em; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+.actions .btn { padding: 12px 18px; font-size: 15px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; padding: 0; margin: 0; list-style: none; }
+.pills li { background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+.shot { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.35); width: 100%; height: auto; display: block; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 34px 0 0; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.stat b { display: block; font-size: 28px; color: var(--accent); line-height: 1.1; }
+.stat span { font-size: 13px; color: var(--soft); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+
+/* the cards: click (or Enter) turns one over */
+section.cards { padding: 44px 0 20px; }
+h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01em; }
+.sub { color: var(--soft); margin: 0 0 26px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.flip { perspective: 1200px; cursor: pointer; border: 0; padding: 0; background: none; text-align: left; color: inherit; font: inherit; }
+.flip:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 16px; }
+.inner { display: grid; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+.flip.on .inner { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px;
+  border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; overflow: hidden; }
+.front { background: var(--card); }
+.back { background: var(--card2); transform: rotateY(180deg); }
+.icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--chip); font-size: 24px; margin-bottom: 14px; }
+.face h3 { margin: 0 0 8px; font-size: 22px; }
+.face p { margin: 0 0 12px; color: var(--soft); }
+.face ul { margin: 0 0 12px; padding-left: 18px; color: var(--soft); font-size: 14.5px; }
+.face li { margin: 4px 0; }
+.face li b { color: var(--ink); }
+.more { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--accent); }
+.links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.links a { font-size: 13px; font-weight: 650; text-decoration: none; padding: 6px 10px; border-radius: 6px; background: var(--chip); border: 1px solid var(--line); color: var(--ink); }
+
+/* managed hosting */
+.managed { margin: 34px 0; background: linear-gradient(120deg, var(--card), var(--card2)); border: 1px solid var(--line);
+  border-radius: 18px; padding: 28px; display: grid; grid-template-columns: 1.4fr auto; gap: 20px; align-items: center; }
+.managed h2 { font-size: 26px; }
+.managed p { margin: 0; color: var(--soft); }
+.managed .btn { white-space: normal; text-align: center; }
+
+/* want to know more, and the call to LinkedIn */
+section.know { padding: 10px 0 30px; }
+.cta { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cta > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+.cta h2 { font-size: 26px; }
+.cta p { color: var(--soft); margin: 0 0 18px; }
+.btn.big { padding: 13px 20px; font-size: 16px; }
+
+/* every link */
+section.all { padding: 20px 0 40px; }
+.cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.cols h4 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); }
+.cols ul { list-style: none; margin: 0; padding: 0; }
+.cols li { margin: 7px 0; }
+.cols a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.cols a:hover { color: var(--accent); border-color: var(--accent); }
+footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--soft); font-size: 14px; }
+footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+
+/* phones and small tablets */
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .cols { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .hide-sm { display: none; }
+  .top .wrap { gap: 8px; }
+  .btn { padding: 8px 10px; font-size: 13px; }
+  .hero { padding-top: 32px; }
+  .grid { grid-template-columns: 1fr; }
+  .managed { grid-template-columns: 1fr; padding: 22px; }
+  .cta { grid-template-columns: 1fr; }
+  .cta > div { padding: 22px; }
+  .cols { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .inner { transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/favicon.svg" alt="">EA Explorer</a>
+    <span class="spacer"></span>
+    <a class="btn primary" href="https://gauravvermaea.github.io/EA-Explorer/lab.html">Launch the Lab</a>
+    <a class="btn" href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy</a>
+    <a class="btn linkedin" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting</a>
+    <label class="skin"><span class="hide-sm">Skin</span>
+      <select id="skin" aria-label="Choose a skin">
+        <option value="midnight">Midnight</option>
+        <option value="daylight">Daylight</option>
+        <option value="forest">Forest</option>
+        <option value="sunset">Sunset</option>
+        <option value="graphite">Graphite</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Free and open source</p>
+      <h1>Enterprise architecture you run yourself</h1>
+      <p class="lead">One repository for your capabilities, value streams, processes, applications, data and technology:
+        ArchiMate 4 and the TOGAF ADM built in, governed like code, with reports, projects and your own AI.
+        No charge per user, per object or per module.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://gauravvermaea.github.io/EA-Explorer/lab.html">Try it in the Lab</a>
+        <a class="btn" href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy in your own environment</a>
+        <a class="btn" href="https://gauravvermaea.github.io/EA-Explorer/">Read the documentation</a>
+      </div>
+      <ul class="pills">
+        <li>ArchiMate 4</li><li>TOGAF ADM</li><li>AI through MCP</li><li>AGPL-3.0</li><li>Self-hosted</li>
+      </ul>
+    </div>
+    <img class="shot" src="assets/screen.jpg" width="1280" height="595"
+      alt="EA Explorer's Architecture work page: the sample projects, each with its phase and progress">
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>154</b><span>Reports and dashboards</span></div>
+      <div class="stat"><b>58</b><span>Standard views</span></div>
+      <div class="stat"><b>19</b><span>Kinds of project</span></div>
+      <div class="stat"><b>80</b><span>Free tutorials</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cards" aria-labelledby="what">
+  <div class="wrap">
+    <h2 id="what">What it does</h2>
+    <p class="sub">Tap or click a card to turn it over.</p>
+    <div class="grid">
+
+      <div class="flip" role="button" tabindex="0" aria-pressed="false">
+        <div class="inner">
+          <div class="face front">
+            <div class="icon" aria-hidden="true">🧩</div>
+            <h3>Models</h3>
+            <p>Your architecture as a governed repository: entities and relationships in forms and grids, from Excel, or
+              delivered by other systems, kept private until you commit.</p>
+            <ul><li>ArchiMate 4 and TOGAF 10 metamodels, or your own</li><li>Views, diagrams and heat maps drawn from the data</li><li>Wizards to load, check and clean</li></ul>
+            <span class="more">More ↻</span>
+          </div>
+          <div class="face back">
+            <h3>Models in depth</h3>
+            <ul>
+              <li><b>Metamodel</b>: built in or your own, edited, versioned, reviewed and pushed down to every model that uses it.</li>
+              <li><b>Content</b>: data entry forms, a grid like a spreadsheet, Excel and CSV loads with a guide, deliveries from other systems.</li>
+              <li><b>Governed like code</b>: commit, review, tag, compare, copy, split and merge back; parent and child models.</li>
+              <li><b>Views</b>: networks, impact, capability maps, heat maps, matrices, roadmaps and 58 standard views; your own in draw.io.</li>
+              <li><b>Quality</b>: rules, scores, duplicates found and merged, KPIs over time.</li>
+            </ul>
+            <div class="links">
+              <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/index.html">How do I</a>
+              <a href="https://gauravvermaea.github.io/EA-Explorer/tutorials/index.html">Tutorials</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" role="button" tabindex="0" aria-pressed="false">
+        <div class="inner">
+          <div class="face front">
+            <div class="icon" aria-hidden="true">🧭</div>
+            <h3>Projects on the ADM</h3>
+            <p>Architecture projects that follow the TOGAF ADM: phases, steps, deliverables and artifacts, from a
+              transformation to agile sprints.</p>
+            <ul><li>19 kinds of project, from templates</li><li>Charter, stakeholders, principles, plan</li><li>Sign-off and documents</li></ul>
+            <span class="more">More ↻</span>
+          </div>
+          <div class="face back">
+            <h3>Projects in depth</h3>
+            <ul>
+              <li><b>Templates and wizards</b>: start blank or from a template; save your own project as a template.</li>
+              <li><b>The ADM</b>: follow the phases, tailor the steps, choose the cycle.</li>
+              <li><b>People</b>: stakeholders mapped, key questions answered, surveys sent and read.</li>
+              <li><b>Change</b>: gap analysis between models, migration plans, work packages, operating models and the Business Model Canvas.</li>
+              <li><b>Governance</b>: the architecture board, compliance reviews, dispensations, risks and sign-off.</li>
+            </ul>
+            <div class="links">
+              <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/index.html">How do I</a>
+              <a href="https://gauravvermaea.github.io/EA-Explorer/printed-guides/index.html">Printed guides</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" role="button" tabindex="0" aria-pressed="false">
+        <div class="inner">
+          <div class="face front">
+            <div class="icon" aria-hidden="true">🛠️</div>
+            <h3>Easy to run</h3>
+            <p>One command, <code>eax</code>, for everything: start it, back it up, update it, check its health. Every
+              admin task also has a screen.</p>
+            <ul><li>Backups, restores and a DR pack</li><li>Updates in one step</li><li>Health, alerts and a self-test</li></ul>
+            <span class="more">More ↻</span>
+          </div>
+          <div class="face back">
+            <h3>Administration in depth</h3>
+            <ul>
+              <li><b>Backups</b>: scheduled, pinned and checked by restoring them; one model or project brought back on its own.</li>
+              <li><b>Disaster recovery</b>: a DR pack to rebuild on a new machine, a DR site kept in step, drills you can run.</li>
+              <li><b>Updates</b>: from a release, a release pack or git; the DR pack is the way back.</li>
+              <li><b>People and access</b>: Keycloak single sign-on, roles, multi-factor sign-in, your own directory's groups.</li>
+              <li><b>Looking after it</b>: health of every part, alerts, logs, jobs, Jenkins pipelines and a built-in self-test.</li>
+            </ul>
+            <div class="links">
+              <a href="https://gauravvermaea.github.io/EA-Explorer/install/index.html">Install and run</a>
+              <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/index.html">How do I</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" role="button" tabindex="0" aria-pressed="false">
+        <div class="inner">
+          <div class="face front">
+            <div class="icon" aria-hidden="true">☁️</div>
+            <h3>Hosting and the Lab</h3>
+            <p>Run it where you choose, or try it in your browser first with nothing to install.</p>
+            <ul><li>The Lab: your own copy, in your browser</li><li>A laptop, a server or your cloud</li><li>Or hosted and looked after for you</li></ul>
+            <span class="more">More ↻</span>
+          </div>
+          <div class="face back">
+            <h3>Where it runs</h3>
+            <ul>
+              <li><b>The Lab</b>: EA Explorer in GitHub Codespaces, started from the latest release, sample data included.</li>
+              <li><b>Your own</b>: the deploy page writes the install script for a laptop, one server, any server over SSH, or AWS and Azure.</li>
+              <li><b>EA Explorer Lite</b>: a single-user version for Windows, in the system tray.</li>
+              <li><b>Managed</b>: installed on your servers or cloud, or hosted for you, with backups, DR, upgrades and monitoring.</li>
+            </ul>
+            <div class="links">
+              <a href="https://gauravvermaea.github.io/EA-Explorer/lab.html">Launch the Lab</a>
+              <a href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy</a>
+              <a href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" role="button" tabindex="0" aria-pressed="false">
+        <div class="inner">
+          <div class="face front">
+            <div class="icon" aria-hidden="true">📦</div>
+            <h3>Templates and industry packs</h3>
+            <p>Start from something real: models, projects and documents ready to copy, and industry packs fetched from GitHub.</p>
+            <ul><li>A model library to copy from</li><li>Project and document templates</li><li>Industry packs, no new build needed</li></ul>
+            <span class="more">More ↻</span>
+          </div>
+          <div class="face back">
+            <h3>Ready to use</h3>
+            <ul>
+              <li><b>Libraries</b>: reference models and common elements, promoted, copied and withdrawn.</li>
+              <li><b>Project templates</b>: the kinds of project, each with its phases and deliverables; save your own.</li>
+              <li><b>Documents</b>: documents made from templates, checked out, versioned and signed off.</li>
+              <li><b>Industry packs</b>: picked up from a GitHub address and installed into the library, with their models.</li>
+              <li><b>Samples</b>: a worked insurance estate to learn on, used by the tutorials.</li>
+            </ul>
+            <div class="links">
+              <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/use-an-industry-pack.html">Industry packs</a>
+              <a href="https://gauravvermaea.github.io/EA-Explorer/tutorials/index.html">Tutorials</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" role="button" tabindex="0" aria-pressed="false">
+        <div class="inner">
+          <div class="face front">
+            <div class="icon" aria-hidden="true">🤖</div>
+            <h3>Your own AI</h3>
+            <p>Connect your own AI assistant through MCP. It works as you, with your permissions, and every change it
+              proposes waits for your yes.</p>
+            <ul><li>Explore and analyse a model</li><li>Plan projects, write reports</li><li>Scenarios and Monte Carlo</li></ul>
+            <span class="more">More ↻</span>
+          </div>
+          <div class="face back">
+            <h3>AI in depth</h3>
+            <ul>
+              <li><b>MCP</b>: Claude or any MCP assistant reads, analyses and changes the repository with your roles.</li>
+              <li><b>Safe by design</b>: changes wait for approval; every AI action is logged where you can see it.</li>
+              <li><b>Scenario planning</b>: compare business scenarios and play them out.</li>
+              <li><b>Monte Carlo</b>: studies of roadmaps, business cases and risks.</li>
+              <li><b>Discovery</b>: find what the organisation already has, with your AI.</li>
+            </ul>
+            <div class="links">
+              <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/connect-your-ai-assistant.html">Connect your AI</a>
+              <a href="https://github.com/gauravvermaea/EA-Explorer">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="managed">
+      <div>
+        <h2>Managed service and hosting</h2>
+        <p>Rather not run it yourself? EA Explorer can be installed on your own servers or in your own AWS or Azure
+          account, or hosted for you, and looked after: backups, disaster recovery, upgrades and monitoring.</p>
+      </div>
+      <a class="btn linkedin" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Contact for Managed Service and Hosting options</a>
+    </div>
+  </div>
+</section>
+
+<section class="know" aria-labelledby="know">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2 id="know">Want to know more?</h2>
+        <p>Every screen, task and guide is on the main website: the documentation, How do I pages, printed guides,
+          tutorials and videos.</p>
+        <a class="btn primary big" href="https://gauravvermaea.github.io/EA-Explorer/">Go to the main website</a>
+      </div>
+      <div>
+        <h2>Let's talk</h2>
+        <p>Questions, a demo for your team, managed hosting, or just to follow what comes next: connect with me on
+          LinkedIn.</p>
+        <a class="btn linkedin big" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="all" aria-labelledby="links">
+  <div class="wrap">
+    <h2 id="links">Everything in one place</h2>
+    <p class="sub">Free to read, free to use, free to change.</p>
+    <div class="cols">
+      <div><h4>Try and install</h4><ul>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/lab.html">The Lab</a></li>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">The deploy page</a></li>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/install/index.html">Install and run</a></li>
+        <li><a href="https://github.com/gauravvermaea/EA-Explorer/releases/latest">The latest release</a></li>
+      </ul></div>
+      <div><h4>Learn</h4><ul>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/">Documentation</a></li>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/index.html">How do I</a></li>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/tutorials/index.html">Tutorials</a></li>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/printed-guides/index.html">Printed guides</a></li>
+      </ul></div>
+      <div><h4>Watch</h4><ul>
+        <li><a href="https://www.youtube.com/@ea-explorer-os" target="_blank" rel="noopener">YouTube channel</a></li>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/videos.html">Videos on the website</a></li>
+        <li><a href="https://github.com/gauravvermaea/EA-Explorer-Videos">The videos as files</a></li>
+      </ul></div>
+      <div><h4>Open source</h4><ul>
+        <li><a href="https://github.com/gauravvermaea/EA-Explorer">EA Explorer on GitHub</a></li>
+        <li><a href="https://github.com/gauravvermaea/EA-Explorer-Deploy">The deploy repository</a></li>
+        <li><a href="https://github.com/gauravvermaea/EA-Explorer-Tutorials">The tutorials repository</a></li>
+        <li><a href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Contact</a></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>EA Explorer is free and open source (AGPL-3.0). ArchiMate and TOGAF are registered trademarks of The Open Group.</span>
+    <a href="https://github.com/gauravvermaea/EA-Explorer">github.com/gauravvermaea/EA-Explorer</a>
+  </div>
+</footer>
+
+<script>
+// the skin: chosen at the top, kept in this browser when it can be (nothing is sent anywhere)
+(function () {
+  var pick = document.getElementById("skin");
+  var saved = null;
+  try { saved = localStorage.getItem("eax-skin"); } catch (e) { saved = null; }
+  function use(s) { document.documentElement.setAttribute("data-skin", s); pick.value = s; }
+  use(saved && pick.querySelector('option[value="' + saved + '"]') ? saved : "midnight");
+  pick.addEventListener("change", function () {
+    use(pick.value);
+    try { localStorage.setItem("eax-skin", pick.value); } catch (e) { /* a browser that keeps nothing */ }
+  });
+  // the cards: a click or Enter turns one over; a link on the back opens without turning it back
+  document.querySelectorAll(".flip").forEach(function (card) {
+    function turn() {
+      var on = card.classList.toggle("on");
+      card.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    card.addEventListener("click", function (ev) { if (!ev.target.closest("a")) turn(); });
+    card.addEventListener("keydown", function (ev) {
+      if ((ev.key === "Enter" || ev.key === " ") && !ev.target.closest("a")) { ev.preventDefault(); turn(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
