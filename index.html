@@ -69,6 +69,22 @@ h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 0 0 16px; let
 .stat b { display: block; font-size: 34px; color: var(--accent); line-height: 1.1; }
 .stat span { font-size: 13px; color: var(--quiet); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
 
+/* watch it: a video plays where it is, loaded only when pressed */
+section.watch { padding: 40px 0 0; }
+.videos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.video { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.play { width: 100%; height: 100%; border: 0; cursor: pointer; color: #fff; text-align: left; padding: 24px; font: inherit;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; position: relative;
+  background: linear-gradient(135deg, #0f1b30, #1f5fb8); }
+.play:hover .tri, .play:focus-visible .tri { transform: translate(-50%, -50%) scale(1.08); }
+.tri { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%;
+  background: rgba(255,255,255,.95); color: #1f5fb8; display: grid; place-items: center; font-size: 28px; padding-left: 5px;
+  transition: transform .15s; }
+.vt { font-size: 20px; font-weight: 750; }
+.vs { font-size: 14px; opacity: .85; }
+.small-link { margin: 12px 0 0; font-weight: 650; }
+
 /* the cards: click (or Enter) turns one over */
 section.cards { padding: 44px 0 20px; }
 h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01em; }
@@ -144,6 +160,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
   .grid { grid-template-columns: 1fr; }
   .managed { grid-template-columns: 1fr; padding: 22px; }
   .cta { grid-template-columns: 1fr; }
+  .videos { grid-template-columns: 1fr; }
   .cta > div { padding: 22px; }
   .cols { grid-template-columns: 1fr 1fr; }
 }
@@ -203,6 +220,30 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
         <li>ArchiMate 4</li><li>TOGAF ADM</li><li>AI through MCP</li><li>AGPL-3.0</li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="watch" aria-labelledby="watch">
+  <div class="wrap">
+    <h2 id="watch">Watch it</h2>
+    <p class="sub">Nothing is loaded from YouTube until you press play.</p>
+    <div class="videos">
+      <div class="video">
+        <button class="play" type="button" data-id="LA_mnN-Repo" aria-label="Play: EA Explorer in two minutes">
+          <span class="tri" aria-hidden="true">▶</span>
+          <span class="vt">EA Explorer in two minutes</span>
+          <span class="vs">What it is and what it does</span>
+        </button>
+      </div>
+      <div class="video">
+        <button class="play" type="button" data-id="y3nf3lEmX08" aria-label="Play: the story, Northwind Insurance modernises claims">
+          <span class="tri" aria-hidden="true">▶</span>
+          <span class="vt">The story: Northwind Insurance modernises claims</span>
+          <span class="vs">Six people take an architecture vision from the first sign-in to the board's approval</span>
+        </button>
+      </div>
+    </div>
+    <p class="small-link"><a href="https://www.youtube.com/@ea-explorer-os" target="_blank" rel="noopener">Every video on the YouTube channel ›</a></p>
   </div>
 </section>
 
@@ -399,7 +440,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
         <span class="count" id="count" aria-live="polite"></span>
       </div>
       <figure class="slide">
-        <img id="slide" src="shots/see-the-project-portfolio.jpg" width="1100" height="688" alt="">
+        <img id="slide" src="shots/see-the-project-portfolio.jpg" width="1100" height="593" alt="">
         <figcaption id="caption"></figcaption>
       </figure>
       <div class="slide-nav">
@@ -410,15 +451,15 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
     <div class="cta">
       <div>
         <h2 id="know">Want to know more?</h2>
-        <p>Every screen, task and guide is on the main website: the documentation, How do I pages, printed guides,
-          tutorials and videos.</p>
-        <a class="btn primary big" href="https://gauravvermaea.github.io/EA-Explorer/">Go to the main website</a>
+        <p>Every screen, task and guide is in the documentation: How do I pages, printed guides, tutorials and
+          videos.</p>
+        <a class="btn primary big" href="https://gauravvermaea.github.io/EA-Explorer/">Documentation</a>
       </div>
       <div>
         <h2>Let's talk</h2>
         <p>Questions, a demo for your team, managed hosting, or just to follow what comes next: connect with me on
           LinkedIn.</p>
-        <a class="btn linkedin big" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn linkedin big" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Connect</a>
       </div>
     </div>
   </div>
@@ -442,6 +483,8 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
         <li><a href="https://gauravvermaea.github.io/EA-Explorer/printed-guides/index.html">Printed guides</a></li>
       </ul></div>
       <div><h4>Watch</h4><ul>
+        <li><a href="https://www.youtube.com/watch?v=LA_mnN-Repo" target="_blank" rel="noopener">EA Explorer in two minutes</a></li>
+        <li><a href="https://www.youtube.com/watch?v=y3nf3lEmX08" target="_blank" rel="noopener">The story</a></li>
         <li><a href="https://www.youtube.com/@ea-explorer-os" target="_blank" rel="noopener">YouTube channel</a></li>
         <li><a href="https://gauravvermaea.github.io/EA-Explorer/videos.html">Videos on the website</a></li>
         <li><a href="https://github.com/gauravvermaea/EA-Explorer-Videos">The videos as files</a></li>
@@ -479,20 +522,15 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
   // a look inside: previous and next (also the arrow keys and a swipe), the next one loaded ahead
   var SHOTS = [
     {"src": "shots/see-the-project-portfolio.jpg", "caption": "Architecture work: every project at a glance"},
-    {"src": "shots/edit-entities-in-the-grid.jpg", "caption": "Edit a model's entities in a grid, like a spreadsheet"},
-    {"src": "shots/see-the-impact-of-a-change.jpg", "caption": "The model's graph: networks, impact chains and value streams"},
-    {"src": "shots/colour-a-view-as-a-heat-map.jpg", "caption": "A standard view as a heat map"},
-    {"src": "shots/draw-a-view.jpg", "caption": "Draw your own views in the built-in draw.io"},
-    {"src": "shots/follow-the-adm-phases.jpg", "caption": "Projects that follow the TOGAF ADM phases"},
-    {"src": "shots/make-a-gap-analysis.jpg", "caption": "Gap analysis between the current and target states"},
-    {"src": "shots/fill-in-the-business-model-canvas.jpg", "caption": "The Business Model Canvas, kept with the project"},
-    {"src": "shots/design-an-operating-model.jpg", "caption": "Operating models: current, transition and target"},
+    {"src": "shots/follow-the-adm-phases.jpg", "caption": "Projects that follow the TOGAF ADM, phase by phase"},
+    {"src": "shots/fill-in-the-business-model-canvas.jpg", "caption": "The Business Model Canvas, current and target, kept with the project"},
+    {"src": "shots/design-an-operating-model.jpg", "caption": "Operating models: today and the target, with the gaps between them"},
+    {"src": "shots/make-a-gap-analysis.jpg", "caption": "Gap analysis between a baseline and a target model"},
+    {"src": "shots/map-a-customer-journey.jpg", "caption": "Customer journeys: today's and the target's, step by step"},
     {"src": "shots/map-stakeholders.jpg", "caption": "Stakeholders mapped by power and interest"},
-    {"src": "shots/map-a-customer-journey.jpg", "caption": "Customer journeys, step by step"},
-    {"src": "shots/open-a-standard-report.jpg", "caption": "Ready-made reports and dashboards"},
-    {"src": "shots/use-an-industry-pack.jpg", "caption": "Industry packs fetched from GitHub"},
-    {"src": "shots/set-a-backup-schedule.jpg", "caption": "Backups scheduled and checked"},
-    {"src": "shots/see-the-health-of-every-part.jpg", "caption": "The health of every part of the installation"}
+    {"src": "shots/set-a-backup-schedule.jpg", "caption": "Backups scheduled, kept and checked"},
+    {"src": "shots/use-an-industry-pack.jpg", "caption": "The model library: reference models and industry packs"},
+    {"src": "shots/see-the-health-of-every-part.jpg", "caption": "System admin: the health of every part"}
   ];
   var at = 0, img = document.getElementById("slide");
   function show(n) {
@@ -519,6 +557,17 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
     if (Math.abs(dx) > 40) show(dx < 0 ? at + 1 : at - 1);
   });
   show(0);
+  // the videos: YouTube's player (its no-cookie address) only once play is pressed
+  document.querySelectorAll(".play").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.title = b.querySelector(".vt").textContent;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      b.parentNode.replaceChild(f, b);
+    });
+  });
   // the cards: a click or Enter turns one over; a link on the back opens without turning it back
   document.querySelectorAll(".flip").forEach(function (card) {
     function turn() {
