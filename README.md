@@ -8,6 +8,8 @@ nothing to install.
 - `stories.html`: the success stories, a page of its own (the same look and theme), opened from "Success stories" in the top bar.
 - `assets/`: the logo.
 - `shots/`: the screens shown in "A look inside" (from EA Explorer's documentation, the version line painted out).
+- `collateral/`: the marketing PDFs (flyer, brochure, features and capabilities, executive pitch and four pitch decks by
+  audience) and a picture of each one's first page, offered under "Collateral to download" (Downloads in the top bar).
 - `.nojekyll`: tells GitHub Pages to publish the files as they are.
 
 ## What is on it

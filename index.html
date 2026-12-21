@@ -159,6 +159,16 @@ section.know { padding: 10px 0 30px; }
 button.btn { font: inherit; font-weight: 650; font-size: 14px; cursor: pointer; }
 
 /* every link */
+section.collateral { padding: 20px 0 30px; }
+.dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.dl h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--quiet); margin: 26px 0 12px; grid-column: 1 / -1; }
+.dl a { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: var(--ink); text-decoration: none; }
+.dl a:hover { border-color: var(--accent); }
+html[data-theme="high-contrast"] .dl a { text-decoration: none; }
+.dl img { width: 100%; height: 170px; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--bg2); }
+.dl b { padding: 12px 14px 2px; font-size: 16px; }
+.dl img.wide { object-fit: contain; background: #0B1B2B; }
+.dl span { padding: 0 14px 14px; color: var(--quiet); font-size: 14px; }
 section.all { padding: 20px 0 40px; }
 .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .cols h4 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--quiet); }
@@ -199,6 +209,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
     <a class="btn primary" href="https://gauravvermaea.github.io/EA-Explorer/lab.html">Launch the Lab</a>
     <a class="btn" href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy</a>
     <a class="btn" href="stories.html">Success stories</a>
+    <a class="btn" href="#collateral">Downloads</a>
     <a class="btn linkedin" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting</a>
     <label class="skin"><span class="hide-sm">Theme</span>
       <select id="theme" aria-label="The website's theme">
@@ -601,6 +612,25 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
           LinkedIn.</p>
         <a class="btn linkedin big" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Connect</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="collateral" id="collateral" aria-labelledby="downloads">
+  <div class="wrap">
+    <h2 id="downloads">Collateral to download</h2>
+    <p class="sub">PDFs to read, print or share with your team.</p>
+    <div class="dl">
+      <h3>Print and share</h3>
+      <a href="collateral/EA-Explorer-Flyer.pdf" download><img src="collateral/EA-Explorer-Flyer.jpg" alt="" loading="lazy"><b>One-page flyer</b><span>PDF · 1 page, A4</span></a>
+      <a href="collateral/EA-Explorer-Brochure.pdf" download><img src="collateral/EA-Explorer-Brochure.jpg" alt="" loading="lazy"><b>Brochure, with the connectors</b><span>PDF · 5 pages, A4</span></a>
+      <a href="collateral/EA-Explorer-Features-and-Capabilities.pdf" download><img src="collateral/EA-Explorer-Features-and-Capabilities.jpg" alt="" loading="lazy"><b>Features and capabilities, with the connectors</b><span>PDF · 5 pages, A4</span></a>
+      <h3>Pitch decks</h3>
+      <a href="collateral/EA-Explorer-Executive-Pitch.pdf" download><img class="wide" src="collateral/EA-Explorer-Executive-Pitch.jpg" alt="" loading="lazy"><b>Executive pitch</b><span>PDF · 5 slides</span></a>
+      <a href="collateral/EA-Explorer-Pitch-CIOs-and-EA-Leads.pdf" download><img class="wide" src="collateral/EA-Explorer-Pitch-CIOs-and-EA-Leads.jpg" alt="" loading="lazy"><b>For CIOs and EA leads</b><span>PDF · 5 slides</span></a>
+      <a href="collateral/EA-Explorer-Pitch-Enterprise-Architects.pdf" download><img class="wide" src="collateral/EA-Explorer-Pitch-Enterprise-Architects.jpg" alt="" loading="lazy"><b>For enterprise architects</b><span>PDF · 5 slides</span></a>
+      <a href="collateral/EA-Explorer-Pitch-Managed-Service.pdf" download><img class="wide" src="collateral/EA-Explorer-Pitch-Managed-Service.jpg" alt="" loading="lazy"><b>For managed service buyers</b><span>PDF · 5 slides</span></a>
+      <a href="collateral/EA-Explorer-Pitch-Partners.pdf" download><img class="wide" src="collateral/EA-Explorer-Pitch-Partners.jpg" alt="" loading="lazy"><b>For partners and consultancies</b><span>PDF · 5 slides</span></a>
     </div>
   </div>
 </section>
