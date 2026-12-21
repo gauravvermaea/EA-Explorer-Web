@@ -9,7 +9,7 @@ nothing to install.
 - `assets/`: the logo.
 - `shots/`: the screens shown in "A look inside" (from EA Explorer's documentation, the version line painted out).
 - `collateral/`: the marketing PDFs (flyer, brochure, features and capabilities, executive pitch and four pitch decks by
-  audience) and a picture of each one's first page, offered under "Collateral to download" (Downloads in the top bar).
+  audience) and a picture of each one's first page, offered under "Brochures and pitch decks", linked from "Want to know more?" and "Everything in one place".
 - `.nojekyll`: tells GitHub Pages to publish the files as they are.
 
 ## What is on it
