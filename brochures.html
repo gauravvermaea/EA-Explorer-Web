@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EA Explorer: brochures and pitch decks</title>
+<meta name="description" content="EA Explorer is an open-source enterprise architecture platform you run yourself: ArchiMate 4, the TOGAF ADM, a governed repository, reports and your own AI through MCP.">
+<meta property="og:title" content="EA Explorer: enterprise architecture you run yourself">
+<meta property="og:description" content="Open source: ArchiMate 4, the TOGAF ADM, a governed repository, 154 reports and your own AI through MCP.">
+<meta property="og:image" content="https://raw.githubusercontent.com/gauravvermaea/EA-Explorer/main/docs/images/github-banner.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+/* the themes: the documentation website's (the application's own, services/api/eax/branding_themes), High contrast
+   unless the visitor chose another there or here (the same choice, kept in the browser as eax-site-theme) */
+html[data-theme="standard"] { --ink: #1d2733; --quiet: #5b6775; --line: #d9dee5; --bg: #f6f7f9; --card: #ffffff; --accent: #1f5fb8; --accent-soft: #e8f0fb; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="dark"] { --ink: #e4e8ed; --quiet: #a5afba; --line: #3a434d; --bg: #161b21; --card: #1f262e; --accent: #6ea8f7; --accent-soft: #1e3352; --ok: #6cc788; --bad: #f2867e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color-scheme: dark; --btn-ink: #10151b; }
+:root, html[data-theme="high-contrast"] { --ink: #000000; --quiet: #1a1a1a; --line: #000000; --bg: #ffffff; --card: #ffffff; --accent: #0033a0; --accent-soft: #dfe7ff; --ok: #005a1e; --bad: #9c0000; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="corporate"] { --ink: #2b2f33; --quiet: #646b73; --line: #d4d7db; --bg: #f2f2f0; --card: #fcfcfb; --accent: #3d5a73; --accent-soft: #e6ecf1; --ok: #3f6b4a; --bad: #8f3a34; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="blue"] { --ink: #172033; --quiet: #5b6775; --line: #d3dcec; --bg: #f4f7fd; --card: #ffffff; --accent: #1a56db; --accent-soft: #e1ebfd; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="red"] { --ink: #2a1a19; --quiet: #5b6775; --line: #ead6d3; --bg: #fbf6f5; --card: #ffffff; --accent: #b42318; --accent-soft: #fde8e6; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="green"] { --ink: #17261c; --quiet: #5b6775; --line: #d2e3d7; --bg: #f4f9f5; --card: #ffffff; --accent: #1e7b3c; --accent-soft: #e3f3e8; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="teal"] { --ink: #132629; --quiet: #5b6775; --line: #cfe2e6; --bg: #f3f9fa; --card: #ffffff; --accent: #0b7285; --accent-soft: #e0f2f5; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="purple"] { --ink: #211a2e; --quiet: #5b6775; --line: #ddd3ec; --bg: #f8f5fc; --card: #ffffff; --accent: #6b3fb8; --accent-soft: #eee6fa; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="orange"] { --ink: #2b1d12; --quiet: #5b6775; --line: #ecdccd; --bg: #fcf7f2; --card: #ffffff; --accent: #c2540a; --accent-soft: #fdeadb; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="rose"] { --ink: #2b1620; --quiet: #5b6775; --line: #ecd3de; --bg: #fcf5f8; --card: #ffffff; --accent: #b8326b; --accent-soft: #fbe6ef; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="indigo"] { --ink: #1b1c33; --quiet: #5b6775; --line: #d6d7ee; --bg: #f5f5fd; --card: #ffffff; --accent: #3b3fb6; --accent-soft: #e6e7fb; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="gold"] { --ink: #2a2212; --quiet: #5b6775; --line: #e9dfc6; --bg: #fcf9f1; --card: #ffffff; --accent: #9a6700; --accent-soft: #fbf0d6; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="graphite"] { --ink: #1c2128; --quiet: #5b6775; --line: #d4d8de; --bg: #f3f4f6; --card: #ffffff; --accent: #3f4a56; --accent-soft: #e7eaee; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="navy"] { --ink: #141c2b; --quiet: #5b6775; --line: #d0d7e3; --bg: #f2f4f8; --card: #ffffff; --accent: #16325c; --accent-soft: #e2e8f2; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="sand"] { --ink: #2b2318; --quiet: #5b6775; --line: #e5d9c8; --bg: #faf6f0; --card: #fffdf9; --accent: #8a5a2b; --accent-soft: #f3e9dc; --ok: #1e7b3c; --bad: #b3261e; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --btn-ink: #ffffff; color-scheme: light; }
+html[data-theme="high-contrast"] a { text-decoration: underline; }
+html[data-theme="high-contrast"] a.btn, html[data-theme="high-contrast"] a.brand { text-decoration: none; }
+html { --card2: color-mix(in srgb, var(--card) 82%, var(--accent-soft)); --bg2: color-mix(in srgb, var(--bg) 70%, var(--accent-soft)); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: inherit; background: var(--bg);
+  color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+/* the top bar */
+header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 20px; }
+.brand img { width: 32px; height: 32px; }
+.spacer { flex: 1; }
+.btn { display: inline-block; padding: 9px 14px; border-radius: 8px; font-weight: 650; font-size: 14px; text-decoration: none;
+  border: 1px solid var(--line); color: var(--ink); background: var(--card); white-space: nowrap; }
+.btn:hover { filter: brightness(1.12); }
+.btn.primary { background: var(--accent); color: var(--btn-ink); border-color: var(--accent); }
+.btn.linkedin { background: #0a66c2; color: #fff; border-color: #0a66c2; }
+.skin { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--quiet); }
+.skin select { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px; font: inherit; }
+.themebar .wrap { display: flex; justify-content: flex-end; padding-top: 6px; padding-bottom: 2px; }
+.themebar .skin select { padding: 3px 6px; }
+
+/* the opening */
+.why { background: var(--accent); color: var(--btn-ink, #fff); padding: 12px 0; font-size: 16px; font-weight: 600; text-align: center; line-height: 1.45; }
+.why p { margin: 0; }
+section.case { padding: 44px 0 4px; }
+.case-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.case-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+.case-item h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.case-item .pain { margin: 0; color: var(--quiet); font-size: 15px; }
+.case-item .answer { margin: auto 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; }
+.case-item .answer b { color: var(--accent); }
+@media (max-width: 1000px) { .case-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .case-grid { grid-template-columns: 1fr; } }
+.hero { padding: 56px 0 40px; background: linear-gradient(180deg, var(--bg2), var(--bg)); }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+.kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 700; color: var(--accent); margin: 0 0 10px; }
+h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.02em; }
+.lead { font-size: 18px; color: var(--quiet); margin: 0 0 22px; max-width: 34em; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+.actions .btn { padding: 12px 18px; font-size: 15px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; padding: 0; margin: 0; list-style: none; }
+.pills li { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+.side { display: grid; gap: 18px; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.stat b { display: block; font-size: 34px; color: var(--accent); line-height: 1.1; }
+.stat span { font-size: 13px; color: var(--quiet); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+
+/* watch it: a video plays where it is, loaded only when pressed */
+section.watch { padding: 40px 0 0; }
+.videos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.video { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.video iframe { width: 100%; height: 100%; border: 0; display: block; }
+.play { width: 100%; height: 100%; border: 0; cursor: pointer; color: #fff; text-align: left; padding: 24px; font: inherit;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; position: relative;
+  background: linear-gradient(135deg, #0f1b30, #1f5fb8); }
+.play:hover .tri, .play:focus-visible .tri { transform: translate(-50%, -50%) scale(1.08); }
+.tri { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%;
+  background: rgba(255,255,255,.95); color: #1f5fb8; display: grid; place-items: center; font-size: 28px; padding-left: 5px;
+  transition: transform .15s; }
+.vt { font-size: 20px; font-weight: 750; }
+.vs { font-size: 14px; opacity: .85; }
+.small-link { margin: 12px 0 0; font-weight: 650; }
+
+/* the cards: click (or Enter) turns one over */
+section.cards { padding: 44px 0 20px; }
+h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01em; }
+.sub { color: var(--quiet); margin: 0 0 26px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.flip { perspective: 1200px; cursor: pointer; border: 0; padding: 0; background: none; text-align: left; color: inherit; font: inherit; }
+.flip:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 16px; }
+.inner { display: grid; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+.flip.on .inner { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px;
+  border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; overflow: hidden; }
+.front { background: var(--card); }
+.back { background: var(--card2); transform: rotateY(180deg); }
+.icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); font-size: 24px; margin-bottom: 14px; }
+.face h3 { margin: 0 0 8px; font-size: 22px; }
+.face p { margin: 0 0 12px; color: var(--quiet); }
+.face ul { margin: 0 0 12px; padding-left: 18px; color: var(--quiet); font-size: 14.5px; }
+.face li { margin: 4px 0; }
+.face li b { color: var(--ink); }
+.more { margin-top: auto; font-size: 13px; font-weight: 700; color: var(--accent); }
+.links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+.turn-back { margin-left: auto; align-self: center; font-size: 13px; font-weight: 700; color: var(--accent); padding: 6px 4px; }
+.links a { font-size: 13px; font-weight: 650; text-decoration: none; padding: 6px 10px; border-radius: 6px; background: var(--accent-soft); border: 1px solid var(--line); color: var(--ink); }
+
+/* managed hosting */
+.managed { margin: 34px 0; background: linear-gradient(120deg, var(--card), var(--card2)); border: 1px solid var(--line);
+  border-radius: 18px; padding: 28px; display: grid; grid-template-columns: 1.4fr auto; gap: 20px; align-items: center; }
+.managed h2 { font-size: 26px; }
+.managed p { margin: 0; color: var(--quiet); }
+.managed .btn { white-space: normal; text-align: center; }
+
+/* want to know more, and the call to LinkedIn */
+section.know { padding: 10px 0 30px; }
+.cta { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cta > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+.cta h2 { font-size: 26px; }
+.cta p { color: var(--quiet); margin: 0 0 18px; }
+.btn.big { padding: 13px 20px; font-size: 16px; }
+.actions-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* a look inside: the screens one at a time */
+.look { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; margin-bottom: 18px; }
+.look-head { display: flex; align-items: baseline; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
+.look h2 { font-size: 26px; }
+.count { color: var(--quiet); font-weight: 600; font-size: 14px; }
+.slide { margin: 12px 0 0; }
+.slide img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.slide figcaption { margin-top: 10px; font-weight: 600; }
+.slide-nav { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; }
+.zoom { display: block; position: relative; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.zoom-hint { position: absolute; right: 12px; bottom: 12px; background: rgba(15,27,48,.85); color: #fff; font-size: 13px;
+  font-weight: 700; padding: 6px 10px; border-radius: 8px; }
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(8,12,24,.92); display: flex; flex-direction: column; }
+.lightbox[hidden] { display: none; }
+.lb-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #fff; font-weight: 650; flex-wrap: wrap; }
+.lb-bar #lb-caption { flex: 1; min-width: 12em; }
+.lb-buttons { display: flex; gap: 8px; }
+.lb-body { flex: 1; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 0 16px 16px; }
+.lb-body img { max-width: 100%; height: auto; border-radius: 10px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+@media (max-width: 640px) { .lb-body img { max-width: none; width: 1280px; } }   /* a phone scrolls across the real size */
+button.btn { font: inherit; font-weight: 650; font-size: 14px; cursor: pointer; }
+
+/* every link */
+section.all { padding: 20px 0 40px; }
+.cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.cols h4 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--quiet); }
+.cols ul { list-style: none; margin: 0; padding: 0; }
+.cols li { margin: 7px 0; }
+.cols a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.cols a:hover { color: var(--accent); border-color: var(--accent); }
+footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--quiet); font-size: 14px; }
+footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+
+/* phones and small tablets */
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .cols { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .hide-sm { display: none; }
+  .top .wrap { gap: 8px; }
+  .btn { padding: 8px 10px; font-size: 13px; }
+  .hero { padding-top: 32px; }
+  .grid { grid-template-columns: 1fr; }
+  .managed { grid-template-columns: 1fr; padding: 22px; }
+  .cta { grid-template-columns: 1fr; }
+  .videos { grid-template-columns: 1fr; }
+  .cta > div { padding: 22px; }
+  .cols { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .inner { transition: none; } html { scroll-behavior: auto; } }
+/* brochures and pitch decks: a card per PDF, with a picture of its first page */
+section.collateral { padding: 34px 0 30px; }
+.dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.dl h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--quiet); margin: 26px 0 12px; grid-column: 1 / -1; }
+.dl a { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: var(--ink); text-decoration: none; }
+.dl a:hover { border-color: var(--accent); }
+html[data-theme="high-contrast"] .dl a { text-decoration: none; }
+.dl img { width: 100%; height: 170px; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: var(--bg2); }
+.dl b { padding: 12px 14px 2px; font-size: 16px; }
+.dl img.wide { object-fit: contain; background: #0B1B2B; }
+.dl span { padding: 0 14px 14px; color: var(--quiet); font-size: 14px; }
+@media (max-width: 640px) { .dl { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="themebar"><div class="wrap">
+  <label class="skin"><span class="hide-sm">Theme</span>
+    <select id="theme" aria-label="The website's theme">
+      <option value="standard">Standard (light)</option>
+      <option value="dark">Dark</option>
+      <option value="high-contrast">High contrast</option>
+      <option value="corporate">Corporate (muted)</option>
+      <option value="blue">Blue</option>
+      <option value="red">Red</option>
+      <option value="green">Green</option>
+      <option value="teal">Teal</option>
+      <option value="purple">Purple</option>
+      <option value="orange">Orange</option>
+      <option value="rose">Rose</option>
+      <option value="indigo">Indigo</option>
+      <option value="gold">Gold</option>
+      <option value="graphite">Graphite</option>
+      <option value="navy">Navy</option>
+      <option value="sand">Sand</option>
+    </select>
+  </label>
+</div></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="">EA Explorer</a>
+    <span class="spacer"></span>
+    <a class="btn" href="https://gauravvermaea.github.io/EA-Explorer/">Documentation</a>
+    <a class="btn primary" href="https://gauravvermaea.github.io/EA-Explorer/lab.html">Launch the Lab</a>
+    <a class="btn" href="index.html">Home</a>
+    <a class="btn" href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy</a>
+    <a class="btn" href="stories.html">Success stories</a>
+    <a class="btn linkedin" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="collateral" id="brochures" aria-labelledby="brochures-title">
+  <div class="wrap">
+    <h2 id="brochures-title">Brochures and pitch decks</h2>
+    <p class="sub">Marketing material as PDFs, to read, print or share with your team.</p>
+    <div class="dl">
+      <h3 style="margin-top: 6px">Brochures</h3>
+      <a href="collateral/EA-Explorer-Flyer.pdf" download><img src="collateral/EA-Explorer-Flyer.jpg" alt="" loading="lazy"><b>One-page flyer</b><span>PDF · 1 page, A4</span></a>
+      <a href="collateral/EA-Explorer-Brochure.pdf" download><img src="collateral/EA-Explorer-Brochure.jpg" alt="" loading="lazy"><b>Connectors</b><span>PDF · 5 pages, A4</span></a>
+      <a href="collateral/EA-Explorer-Features-and-Capabilities.pdf" download><img src="collateral/EA-Explorer-Features-and-Capabilities.jpg" alt="" loading="lazy"><b>Product features</b><span>PDF · 5 pages, A4</span></a>
+      <h3>Pitch decks</h3>
+      <a href="collateral/EA-Explorer-Executive-Pitch.pdf" download><img class="wide" src="collateral/EA-Explorer-Executive-Pitch.jpg" alt="" loading="lazy"><b>Executive pitch</b><span>PDF · 5 slides</span></a>
+      <a href="collateral/EA-Explorer-Pitch-CIOs-and-EA-Leads.pdf" download><img class="wide" src="collateral/EA-Explorer-Pitch-CIOs-and-EA-Leads.jpg" alt="" loading="lazy"><b>For CIOs and EA leads</b><span>PDF · 5 slides</span></a>
+      <a href="collateral/EA-Explorer-Pitch-Enterprise-Architects.pdf" download><img class="wide" src="collateral/EA-Explorer-Pitch-Enterprise-Architects.jpg" alt="" loading="lazy"><b>For enterprise architects</b><span>PDF · 5 slides</span></a>
+      <a href="collateral/EA-Explorer-Pitch-Managed-Service.pdf" download><img class="wide" src="collateral/EA-Explorer-Pitch-Managed-Service.jpg" alt="" loading="lazy"><b>For managed service buyers</b><span>PDF · 5 slides</span></a>
+      <a href="collateral/EA-Explorer-Pitch-Partners.pdf" download><img class="wide" src="collateral/EA-Explorer-Pitch-Partners.jpg" alt="" loading="lazy"><b>For partners and consultancies</b><span>PDF · 5 slides</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>EA Explorer is open source (AGPL-3.0). ArchiMate and TOGAF are registered trademarks of The Open Group.</span>
+    <a href="https://github.com/gauravvermaea/EA-Explorer">github.com/gauravvermaea/EA-Explorer</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // the theme: the same choice as the home page and the documentation website (eax-site-theme), else High contrast
+  var pick = document.getElementById("theme");
+  var saved = null;
+  try { saved = localStorage.getItem("eax-site-theme"); } catch (e) { saved = null; }
+  function use(t) { document.documentElement.setAttribute("data-theme", t); pick.value = t; }
+  use(saved && pick.querySelector('option[value="' + saved + '"]') ? saved : "high-contrast");
+  pick.addEventListener("change", function () {
+    use(pick.value);
+    try { localStorage.setItem("eax-site-theme", pick.value); } catch (e) { /* a browser that keeps nothing */ }
+  });
+})();
+</script>
+</body>
+</html>

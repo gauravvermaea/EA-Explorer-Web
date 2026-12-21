@@ -52,6 +52,8 @@ header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srg
 .btn.linkedin { background: #0a66c2; color: #fff; border-color: #0a66c2; }
 .skin { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--quiet); }
 .skin select { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px; font: inherit; }
+.themebar .wrap { display: flex; justify-content: flex-end; padding-top: 6px; padding-bottom: 2px; }
+.themebar .skin select { padding: 3px 6px; }
 
 /* the opening */
 .why { background: var(--accent); color: var(--btn-ink, #fff); padding: 12px 0; font-size: 16px; font-weight: 600; text-align: center; line-height: 1.45; }
@@ -210,6 +212,28 @@ section.stories { padding: 34px 0 20px; }
 </style>
 </head>
 <body>
+<div class="themebar"><div class="wrap">
+  <label class="skin"><span class="hide-sm">Theme</span>
+    <select id="theme" aria-label="The website's theme">
+      <option value="standard">Standard (light)</option>
+      <option value="dark">Dark</option>
+      <option value="high-contrast">High contrast</option>
+      <option value="corporate">Corporate (muted)</option>
+      <option value="blue">Blue</option>
+      <option value="red">Red</option>
+      <option value="green">Green</option>
+      <option value="teal">Teal</option>
+      <option value="purple">Purple</option>
+      <option value="orange">Orange</option>
+      <option value="rose">Rose</option>
+      <option value="indigo">Indigo</option>
+      <option value="gold">Gold</option>
+      <option value="graphite">Graphite</option>
+      <option value="navy">Navy</option>
+      <option value="sand">Sand</option>
+    </select>
+  </label>
+</div></div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="">EA Explorer</a>
@@ -218,27 +242,8 @@ section.stories { padding: 34px 0 20px; }
     <a class="btn primary" href="https://gauravvermaea.github.io/EA-Explorer/lab.html">Launch the Lab</a>
     <a class="btn" href="index.html">Home</a>
     <a class="btn" href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy</a>
+    <a class="btn" href="brochures.html">Brochures</a>
     <a class="btn linkedin" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting</a>
-    <label class="skin"><span class="hide-sm">Theme</span>
-      <select id="theme" aria-label="The website's theme">
-        <option value="standard">Standard (light)</option>
-        <option value="dark">Dark</option>
-        <option value="high-contrast">High contrast</option>
-        <option value="corporate">Corporate (muted)</option>
-        <option value="blue">Blue</option>
-        <option value="red">Red</option>
-        <option value="green">Green</option>
-        <option value="teal">Teal</option>
-        <option value="purple">Purple</option>
-        <option value="orange">Orange</option>
-        <option value="rose">Rose</option>
-        <option value="indigo">Indigo</option>
-        <option value="gold">Gold</option>
-        <option value="graphite">Graphite</option>
-        <option value="navy">Navy</option>
-        <option value="sand">Sand</option>
-      </select>
-    </label>
   </div>
 </header>
 

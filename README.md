@@ -6,16 +6,18 @@ nothing to install.
 
 - `index.html`: the home page (its styles and script inside it).
 - `stories.html`: the success stories, a page of its own (the same look and theme), opened from "Success stories" in the top bar.
+- `brochures.html`: the brochures and pitch decks as PDFs, a page of its own (the same look and theme), opened from
+  "Brochures" in the top bar.
 - `assets/`: the logo.
 - `shots/`: the screens shown in "A look inside" (from EA Explorer's documentation, the version line painted out).
 - `collateral/`: the marketing PDFs (flyer, brochure, features and capabilities, executive pitch and four pitch decks by
-  audience) and a picture of each one's first page, offered under "Brochures and pitch decks", linked from "Want to know more?" and "Everything in one place".
+  audience) and a picture of each one's first page, offered on brochures.html.
 - `.nojekyll`: tells GitHub Pages to publish the files as they are.
 
 ## What is on it
 
-- The top bar: Documentation, Launch the Lab, Deploy, Success stories, Managed hosting (LinkedIn), and the theme picker: the
-  documentation website's themes (EA Explorer's own), High contrast unless the visitor chose another there or here.
+- The top bar: Documentation, Launch the Lab, Deploy, Success stories, Brochures, Managed hosting (LinkedIn); above it at
+  the top right, the theme picker: the documentation website's themes (EA Explorer's own), High contrast unless the visitor chose another there or here.
 - Watch it: "EA Explorer in two minutes" and the story (Northwind Insurance), played from YouTube only when pressed.
 - Six cards that turn over when clicked or tapped (or with Enter): Models; Projects on the ADM; Easy to run; Hosting and
   the Lab; Templates and industry packs; Your own AI.
