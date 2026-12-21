@@ -209,6 +209,21 @@ section.stories { padding: 34px 0 20px; }
 .stories-note { color: var(--quiet); font-size: 14px; margin: 16px 0 0; }
 @media (max-width: 960px) { .story-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .story-grid { grid-template-columns: 1fr; } }
+
+/* every set of cards in four shades of the theme's own colour, darkest first, as the numbers at the top;
+   the two panels with buttons ("Want to know more?", "Let's talk") take the two light shades */
+.case-grid > .case-item:nth-of-type(4n+1), .leaders-grid > div:nth-of-type(4n+1), .proof-grid > .proof-item:nth-of-type(4n+1), .facts > .fact:nth-of-type(4n+1), .grid > .flip:nth-of-type(4n+1) .front, .story-grid > .story:nth-of-type(4n+1) { --sh-bg: var(--accent); --sh-fg: var(--btn-ink); }
+.case-grid > .case-item:nth-of-type(4n+2), .leaders-grid > div:nth-of-type(4n+2), .proof-grid > .proof-item:nth-of-type(4n+2), .facts > .fact:nth-of-type(4n+2), .grid > .flip:nth-of-type(4n+2) .front, .story-grid > .story:nth-of-type(4n+2) { --sh-bg: color-mix(in srgb, var(--accent) 86%, var(--card)); --sh-fg: var(--btn-ink); }
+.case-grid > .case-item:nth-of-type(4n+3), .leaders-grid > div:nth-of-type(4n+3), .proof-grid > .proof-item:nth-of-type(4n+3), .facts > .fact:nth-of-type(4n+3), .grid > .flip:nth-of-type(4n+3) .front, .story-grid > .story:nth-of-type(4n+3), .cta > div:nth-of-type(1) { --sh-bg: color-mix(in srgb, var(--accent) 30%, var(--card)); --sh-fg: var(--ink); }
+.case-grid > .case-item:nth-of-type(4n+4), .leaders-grid > div:nth-of-type(4n+4), .proof-grid > .proof-item:nth-of-type(4n+4), .facts > .fact:nth-of-type(4n+4), .grid > .flip:nth-of-type(4n+4) .front, .story-grid > .story:nth-of-type(4n+4), .cta > div:nth-of-type(2) { --sh-bg: var(--accent-soft); --sh-fg: var(--ink); }
+.case-grid > .case-item, .leaders-grid > div, .proof-grid > .proof-item, .facts > .fact, .grid > .flip .front, .story-grid > .story, .cta > div { background: var(--sh-bg); color: var(--sh-fg); border-color: color-mix(in srgb, var(--sh-fg) 18%, transparent); }
+:is(.case-grid > .case-item, .leaders-grid > div, .proof-grid > .proof-item, .facts > .fact, .grid > .flip .front, .story-grid > .story, .cta > div) :is(h2, h3, p, li, b, dt, dd, .pain, .answer, .more, .who, .in-eax, .fact span) { color: var(--sh-fg); }
+:is(.case-grid > .case-item, .leaders-grid > div, .proof-grid > .proof-item, .facts > .fact, .grid > .flip .front, .story-grid > .story, .cta > div) :is(p, li, dd, .pain, .in-eax, .fact span) { opacity: .9; }
+:is(.case-grid > .case-item, .leaders-grid > div, .proof-grid > .proof-item, .facts > .fact, .grid > .flip .front, .story-grid > .story, .cta > div) a:not(.btn) { color: var(--sh-fg); border-color: color-mix(in srgb, var(--sh-fg) 45%, transparent); }
+:is(.case-grid > .case-item, .leaders-grid > div, .proof-grid > .proof-item, .facts > .fact, .grid > .flip .front, .story-grid > .story, .cta > div) :is(.answer, .in-eax) { border-top-color: color-mix(in srgb, var(--sh-fg) 28%, transparent); }
+:is(.case-grid > .case-item, .leaders-grid > div, .proof-grid > .proof-item, .facts > .fact, .grid > .flip .front, .story-grid > .story, .cta > div) .tag { color: var(--sh-fg); background: color-mix(in srgb, var(--sh-fg) 14%, transparent); border-color: color-mix(in srgb, var(--sh-fg) 30%, transparent); }
+.proof-item .tag { background: none; border: 0; padding: 0; opacity: .85; }
+:is(.case-grid > .case-item, .leaders-grid > div, .proof-grid > .proof-item, .facts > .fact, .grid > .flip .front, .story-grid > .story, .cta > div) .icon { background: color-mix(in srgb, var(--sh-fg) 16%, transparent); }
 </style>
 </head>
 <body>
