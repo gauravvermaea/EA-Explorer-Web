@@ -9,7 +9,7 @@ nothing to install.
 - `brochures.html`: the brochures and pitch decks as PDFs, a page of its own (the same look and theme), opened from
   "Brochures" in the top bar.
 - `assets/`: the logo.
-- `shots/`: the screens shown in "A look inside" (from EA Explorer's documentation, the version line painted out).
+- `shots/`: the screens shown at the top of the page (from EA Explorer's documentation, the version line painted out).
 - `collateral/`: the marketing PDFs (flyer, brochure, features and capabilities, executive pitch and four pitch decks by
   audience) and a picture of each one's first page, offered on brochures.html.
 - `.nojekyll`: tells GitHub Pages to publish the files as they are.
@@ -23,8 +23,10 @@ nothing to install.
   the Lab; Templates and industry packs; Your own AI.
 - Success stories (stories.html, its own page): Djubo, Edumarshal and Citta by name, five unnamed clients (insurance, telecoms, two in pharma,
   a bank), and five cards marked Example (the kind of work EA Explorer supports, not client engagements).
-- Managed service and hosting; "A look inside": 10 screens with Previous and Next (also the arrow keys and a swipe);
-  "Want to know more?" (Documentation) and "Let's talk" (Connect, LinkedIn).
+- At the top, beside the opening: the screens with Previous and Next (also the arrow keys and a swipe), each opened full
+  screen with a click; then "Watch it", the business case, "For leaders" (outcomes and the cost of owning it) and "Built
+  from real work" (Djubo, Edumarshal, Citta and what anyone can check).
+- Managed service and hosting; "Want to know more?" (Documentation, YouTube, Brochures) and "Let's talk" (Connect, LinkedIn).
 - Every link: the Lab, the deploy page, the documentation, How do I, tutorials, printed guides, videos, YouTube and the
   GitHub repositories.
 
