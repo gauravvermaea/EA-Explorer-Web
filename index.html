@@ -97,6 +97,8 @@ section.watch { padding: 40px 0 0; }
 .vt { font-size: 20px; font-weight: 750; }
 .vs { font-size: 14px; opacity: .85; }
 .small-link { margin: 12px 0 0; font-weight: 650; }
+.vid { display: flex; flex-direction: column; gap: 10px; }
+.vd { margin: 0; color: var(--quiet); font-size: 15px; line-height: 1.5; }
 
 /* the cards: click (or Enter) turns one over */
 section.cards { padding: 44px 0 20px; }
@@ -286,21 +288,27 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
 <section class="watch" aria-labelledby="watch">
   <div class="wrap">
     <h2 id="watch">Watch it</h2>
-    <p class="sub">Nothing is loaded from YouTube until you press play.</p>
+    <p class="sub">Two short videos: what EA Explorer is, and a team using it on a real change.</p>
     <div class="videos">
-      <div class="video">
-        <button class="play" type="button" data-id="LA_mnN-Repo" aria-label="Play: EA Explorer in two minutes">
-          <span class="tri" aria-hidden="true">▶</span>
-          <span class="vt">EA Explorer in two minutes</span>
-          <span class="vs">What it is and what it does</span>
-        </button>
+      <div class="vid">
+        <div class="video">
+          <button class="play" type="button" data-id="LA_mnN-Repo" aria-label="Play: EA Explorer in two minutes">
+            <span class="tri" aria-hidden="true">▶</span>
+            <span class="vt">EA Explorer in two minutes</span>
+            <span class="vs">What it is and what it does</span>
+          </button>
+        </div>
+        <p class="vd">Know what you have, decide what to change and prove the decision was sound, with one trusted repository, live diagrams, ready-made reports, TOGAF projects and your own AI.</p>
       </div>
-      <div class="video">
-        <button class="play" type="button" data-id="y3nf3lEmX08" aria-label="Play: the story, Northwind Insurance modernises claims">
-          <span class="tri" aria-hidden="true">▶</span>
-          <span class="vt">The story: Northwind Insurance modernises claims</span>
-          <span class="vs">Six people take an architecture vision from the first sign-in to the board's approval</span>
-        </button>
+      <div class="vid">
+        <div class="video">
+          <button class="play" type="button" data-id="y3nf3lEmX08" aria-label="Play: the story, Northwind Insurance modernises claims">
+            <span class="tri" aria-hidden="true">▶</span>
+            <span class="vt">The story: Northwind Insurance modernises claims</span>
+            <span class="vs">Six people take an architecture vision from the first sign-in to the board's approval</span>
+          </button>
+        </div>
+        <p class="vd">Northwind Insurance modernises its claims: six people, each in their own role, work in EA Explorer from the first sign-in to the board's approval.</p>
       </div>
     </div>
     <p class="small-link"><a href="https://www.youtube.com/@ea-explorer-os" target="_blank" rel="noopener">Every video on the YouTube channel ›</a></p>
