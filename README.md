@@ -16,7 +16,8 @@ nothing to install.
 
 ## What is on it
 
-- The top bar: Documentation, Launch the Lab, Deploy, Success stories, Brochures, Managed hosting (LinkedIn); above it at
+- The top bar, the same on every page and in the same order, the page you are on marked (never removed): Home,
+  Documentation, Launch the Lab, Deploy, Success stories, Brochures, Managed hosting (LinkedIn); above it at
   the top right, the theme picker: the documentation website's themes (EA Explorer's own), High contrast unless the visitor chose another there or here.
 - Watch it: "EA Explorer in two minutes" and the story (Northwind Insurance), played from YouTube only when pressed.
 - Twelve cards that turn over when clicked or tapped (or with Enter): Models; Projects on the ADM; Trade-offs, made in
