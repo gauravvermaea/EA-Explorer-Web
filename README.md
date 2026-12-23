@@ -19,8 +19,9 @@ nothing to install.
 - The top bar: Documentation, Launch the Lab, Deploy, Success stories, Brochures, Managed hosting (LinkedIn); above it at
   the top right, the theme picker: the documentation website's themes (EA Explorer's own), High contrast unless the visitor chose another there or here.
 - Watch it: "EA Explorer in two minutes" and the story (Northwind Insurance), played from YouTube only when pressed.
-- Six cards that turn over when clicked or tapped (or with Enter): Models; Projects on the ADM; Easy to run; Hosting and
-  the Lab; Templates and industry packs; Your own AI.
+- Twelve cards that turn over when clicked or tapped (or with Enter): Models; Projects on the ADM; Trade-offs, made in
+  the open; Set up the practice; Standards and books; Easy to run; Try it: the Lab; Templates and industry packs; Your
+  own AI; Enterprise ready; Hosting options; Connectors.
 - Success stories (stories.html, its own page): Djubo, Edumarshal and Citta by name, five unnamed clients (insurance, telecoms, two in pharma,
   a bank), and five cards marked Example (the kind of work EA Explorer supports, not client engagements).
 - At the top, beside the opening: the screens with Previous and Next (also the arrow keys and a swipe), each opened full
