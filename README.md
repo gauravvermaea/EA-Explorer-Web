@@ -21,8 +21,7 @@ nothing to install.
   menu: Documentation, Launch the Lab, Deploy); at its right a
   small theme picker: the documentation website's themes (EA Explorer's own), High contrast unless the visitor chose
   another there or here (owner, 28 Dec 2026: the menu, and the picker no longer above the top bar).
-- A link that leaves EA Explorer's websites (YouTube, LinkedIn, GitHub) shows an outward arrow (↗); the documentation,
-  the Lab and the deploy page do not.
+- Every link that leaves this website shows an outward arrow (↗): the documentation, the Lab and the deploy page too.
 - The line at the top: one of eight, picked at random on each visit.
 - Watch it, three in one line: "EA Explorer in two minutes", the story (Northwind Insurance) and the 30-minute demo
   (youtu.be/N18JiQhTgUY), each played from YouTube only when pressed; one column on phones.
