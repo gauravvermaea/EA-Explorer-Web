@@ -17,21 +17,26 @@ nothing to install.
 ## What is on it
 
 - The top bar, the same on every page and in the same order, the page you are on marked (never removed): Home,
-  Documentation, Launch the Lab, Deploy, Success stories, Brochures, Managed hosting (LinkedIn); above it at
-  the top right, the theme picker: the documentation website's themes (EA Explorer's own), High contrast unless the visitor chose another there or here.
+  Know more (a menu: Documentation, Launch the Lab, Deploy, Managed hosting), Success stories, Brochures; at its right a
+  small theme picker: the documentation website's themes (EA Explorer's own), High contrast unless the visitor chose
+  another there or here (owner, 28 Dec 2026: the menu, and the picker no longer above the top bar).
+- Every link that leaves this site shows an outward arrow (↗).
 - Watch it, three in one line: "EA Explorer in two minutes", the story (Northwind Insurance) and the 30-minute demo
   (youtu.be/N18JiQhTgUY), each played from YouTube only when pressed; one column on phones.
-- Twelve cards that turn over when clicked or tapped (or with Enter): Models; Projects on the ADM; Trade-offs, made in
+- The twelve cards of What it does: Models; Projects on the ADM; Trade-offs, made in
   the open; Set up the practice; Standards and books; Easy to run; Try it: the Lab; Templates and industry packs; Your
   own AI; Enterprise ready; Hosting options; Connectors.
 - Success stories (stories.html, its own page): Djubo, Edumarshal and Citta by name, five unnamed clients (insurance, telecoms, two in pharma,
   a bank), and five cards marked Example (the kind of work EA Explorer supports, not client engagements).
 - At the top, beside the opening: the screens with Previous and Next (also the arrow keys and a swipe), each opened full
-  screen with a click; then "Watch it", the business case, "For leaders" (outcomes and the cost of owning it) and "Built
-  from real work" (Djubo, Edumarshal, Citta and what anyone can check).
-- Managed service and hosting; "Want to know more?" (Documentation, YouTube, Brochures) and "Let's talk" (Connect, LinkedIn).
-- Every link: the Lab, the deploy page, the documentation, How do I, tutorials, printed guides, videos, YouTube and the
-  GitHub repositories.
+  screen with a click; then "Watch it", the business case and "For leaders" (outcomes and the cost of owning it).
+- What it does: the twelve cards three at a time, arrows on both sides; a card clicked opens larger, turned over and back
+  by a click as often as wanted, ✕ to put it away (owner, 28 Dec 2026).
+- Three cards in one line: "Want to know more?" (Documentation, YouTube, Brochures), "Managed service and hosting" and
+  "Let's talk" (Connect, LinkedIn).
+- "More to read" at the end: only what the page does not already link above (install, the latest release, How do I,
+  tutorials, printed guides, every video, the videos as files, the GitHub repositories). "What it costs to own" says what
+  AGPL-3.0 asks of an organisation (your data is never covered; running it unchanged asks nothing).
 
 It works on phones: one column below 640 pixels wide.
 

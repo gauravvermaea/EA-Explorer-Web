@@ -53,12 +53,17 @@ header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srg
 .btn.linkedin { background: #0a66c2; color: #fff; border-color: #0a66c2; }
 .skin { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--quiet); }
 .skin select { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px; font: inherit; }
-.themebar .wrap { display: flex; justify-content: flex-end; padding-top: 6px; padding-bottom: 2px; }
-.themebar .skin select { padding: 3px 6px; }
 
 /* the opening */
 .why { background: var(--accent); color: var(--btn-ink, #fff); padding: 12px 0; font-size: 16px; font-weight: 600; text-align: center; line-height: 1.45; }
 .why p { margin: 0; }
+/* one of many lines, picked at random; › for another (owner, 28 Dec 2026, 18:48) */
+.why .wrap { position: relative; padding-right: 56px; padding-left: 56px; }
+.why-next { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid currentColor; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; opacity: .85; }
+.why-next:hover, .why-next:focus-visible { opacity: 1; background: rgba(255,255,255,.15); }
+#why-line { transition: opacity .25s; }
+@media (max-width: 640px) { .why .wrap { padding-left: 16px; } }
 section.case { padding: 44px 0 4px; }
 .case-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 /* each card's heading, problem and answer share rows with the cards beside it, so the line above every answer sits at
@@ -109,22 +114,20 @@ section.leaders { padding: 44px 0 4px; }
 .leaders-grid ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .leaders-grid li b { color: var(--ink); }
 .leaders-note { color: var(--quiet); font-size: 14.5px; margin: 14px 0 0; }
-/* proof: the work behind it, and what is open to check */
-section.proof { padding: 44px 0 4px; }
-.proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.proof-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
-.proof-item .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
-.proof-item h3 { margin: 0; font-size: 18px; line-height: 1.3; }
-.proof-item p { margin: 0; color: var(--quiet); font-size: 15px; }
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
 .fact { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--card2); }
 .fact b { display: block; font-size: 24px; color: var(--accent); line-height: 1.15; }
 .fact span { font-size: 14px; color: var(--quiet); }
-@media (max-width: 960px) { .leaders-grid, .proof-grid { grid-template-columns: 1fr; } .facts { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 960px) { .leaders-grid { grid-template-columns: 1fr; } .facts { grid-template-columns: repeat(2, 1fr); } }
 
 /* watch it: a video plays where it is, loaded only when pressed */
 section.watch { padding: 40px 0 0; scroll-margin-top: 80px; }
 .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }   /* three in one line (owner, 28 Dec 2026, 18:35) */
+/* three to a line: a smaller play button above the words, never over them */
+.videos .tri { width: 56px; height: 56px; font-size: 21px; top: 32%; }
+.videos .play { padding: 18px; gap: 4px; }
+.videos .vt { font-size: 17px; line-height: 1.25; }
+.videos .vs { font-size: 13px; }
 .video { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
 .play { width: 100%; height: 100%; border: 0; cursor: pointer; color: #fff; text-align: left; padding: 24px; font: inherit;
@@ -145,6 +148,31 @@ section.cards { padding: 44px 0 20px; }
 h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01em; }
 .sub { color: var(--quiet); margin: 0 0 26px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+/* What it does: a carousel, three at a time, arrows on both sides (owner, 28 Dec 2026, 18:45) */
+.carousel { display: flex; align-items: center; gap: 10px; }
+.grid.track { flex: 1; min-width: 0; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 36px) / 3);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 6px 4px; }
+.grid.track::-webkit-scrollbar { display: none; }
+.track > .flip { scroll-snap-align: start; }
+.track .back { display: none; }
+.in-zoom, .cz-slot .in-track { display: none; }
+.cz-slot .in-zoom { display: inline; }
+.arrow { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  font-size: 26px; line-height: 1; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.arrow:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+.arrow:disabled { opacity: .3; cursor: default; }
+/* a card opened: larger, turned over and back by a click, ✕ to put it away */
+.cardzoom { position: fixed; inset: 0; z-index: 50; background: rgba(8, 12, 24, .72); display: grid; place-items: center; padding: 24px; }
+.cardzoom[hidden] { display: none; }
+.cz-box { position: relative; width: min(660px, 100%); animation: cz-in .22s ease-out; }
+@keyframes cz-in { from { transform: scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+.cz-close { position: absolute; top: -16px; right: -16px; z-index: 3; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); font-size: 18px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.cz-slot .flip { display: block; }
+.cz-slot .face { padding: 32px; max-height: 78vh; overflow: auto; }
+.cz-slot .face h3 { font-size: 26px; }
+.cz-slot .face ul, .cz-slot .face p { font-size: 16px; }
+.cz-hint { color: #fff; text-align: center; font-size: 13px; margin: 12px 0 0; opacity: .9; }
 .flip { perspective: 1200px; cursor: pointer; border: 0; padding: 0; background: none; text-align: left; color: inherit; font: inherit; }
 .flip:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 16px; }
 .inner { display: grid; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
@@ -173,10 +201,12 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01e
 
 /* want to know more, and the call to LinkedIn */
 section.know { padding: 10px 0 30px; }
-.cta { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.cta > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
-.cta h2 { font-size: 26px; }
-.cta p { color: var(--quiet); margin: 0 0 18px; }
+.cta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }   /* three in one line (owner, 28 Dec 2026, 18:46) */
+.cta > div { display: flex; flex-direction: column; }
+.cta > div > .btn, .cta .actions-row { margin-top: auto; align-self: flex-start; }
+.cta > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+.cta h2 { font-size: 20px; margin: 0 0 8px; }
+.cta p { color: var(--quiet); margin: 0 0 14px; font-size: 14.5px; }
 .btn.big { padding: 13px 20px; font-size: 16px; }
 .actions-row { display: flex; gap: 10px; flex-wrap: wrap; }
 
@@ -229,49 +259,75 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
   .cta > div { padding: 22px; }
   .cols { grid-template-columns: 1fr 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { .inner { transition: none; } html { scroll-behavior: auto; } }
+@media (max-width: 900px) { .cta { grid-template-columns: 1fr; } .grid.track { grid-auto-columns: calc((100% - 18px) / 2); } }
+@media (max-width: 640px) { .grid.track { grid-auto-columns: 100%; } .arrow { width: 38px; height: 38px; font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .inner { transition: none; } html { scroll-behavior: auto; } .grid.track { scroll-behavior: auto; } .cz-box { animation: none; } }
+/* the top bar's "Know more" menu and the compact theme picker (owner, 28 Dec 2026, 18:43) */
+.menu { position: relative; }
+.menu > summary { list-style: none; cursor: pointer; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu > summary::after { content: " \25BE"; font-size: 12px; }
+.menu[open] > summary { background: var(--accent-soft); border-color: var(--accent); }
+.menu-list { position: absolute; right: 0; top: calc(100% + 6px); min-width: 230px; z-index: 20; display: flex; flex-direction: column;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.menu-list a { padding: 9px 12px; border-radius: 6px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+.menu-list a:hover, .menu-list a:focus-visible { background: var(--accent-soft); }
+.menu-list a small { display: block; font-weight: 400; color: var(--quiet); font-size: 12px; }
+.skin.compact { gap: 4px; }
+.skin.compact select { max-width: 150px; padding: 6px 4px; font-size: 13px; }
+@media (max-width: 640px) { .menu-list { right: auto; left: 0; } }
+/* every link that leaves this site shows an outward arrow (owner, 28 Dec 2026, 18:44) */
+a[href^="http"]::after { content: "\00a0\2197"; font-weight: 400; }
+.menu-list a::after { content: none; }
+html[data-theme="high-contrast"] .menu-list a { text-decoration: none; }
+html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline; }
+.menu-list a .ext { font-weight: 400; }
 </style>
 </head>
 <body>
-<div class="themebar"><div class="wrap">
-  <label class="skin"><span class="hide-sm">Theme</span>
-    <select id="theme" aria-label="The website's theme">
-      <option value="standard">Standard (light)</option>
-      <option value="dark">Dark</option>
-      <option value="high-contrast">High contrast</option>
-      <option value="corporate">Corporate (muted)</option>
-      <option value="blue">Blue</option>
-      <option value="red">Red</option>
-      <option value="green">Green</option>
-      <option value="teal">Teal</option>
-      <option value="purple">Purple</option>
-      <option value="orange">Orange</option>
-      <option value="rose">Rose</option>
-      <option value="indigo">Indigo</option>
-      <option value="gold">Gold</option>
-      <option value="graphite">Graphite</option>
-      <option value="navy">Navy</option>
-      <option value="sand">Sand</option>
-    </select>
-  </label>
-</div></div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/favicon.svg" alt="">EA Explorer</a>
     <span class="spacer"></span>
     <a class="btn" href="index.html" aria-current="page">Home</a>
-    <a class="btn" href="https://gauravvermaea.github.io/EA-Explorer/">Documentation</a>
-    <a class="btn primary" href="https://gauravvermaea.github.io/EA-Explorer/lab.html">Launch the Lab</a>
-    <a class="btn" href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy</a>
+    <details class="menu">
+      <summary class="btn">Know more</summary>
+      <div class="menu-list" role="menu">
+        <a role="menuitem" href="https://gauravvermaea.github.io/EA-Explorer/">Documentation <span class="ext" aria-hidden="true">&#8599;</span><small>Guides, How do I, tutorials, videos</small></a>
+        <a role="menuitem" href="https://gauravvermaea.github.io/EA-Explorer/lab.html">Launch the Lab <span class="ext" aria-hidden="true">&#8599;</span><small>EA Explorer in your browser, nothing to install</small></a>
+        <a role="menuitem" href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy <span class="ext" aria-hidden="true">&#8599;</span><small>Your install script, for a laptop, a server or the cloud</small></a>
+        <a role="menuitem" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting <span class="ext" aria-hidden="true">&#8599;</span><small>We run it for you</small></a>
+      </div>
+    </details>
     <a class="btn" href="stories.html">Success stories</a>
     <a class="btn" href="brochures.html">Brochures</a>
-    <a class="btn linkedin" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting</a>
+    <label class="skin compact" title="The website's theme"><span aria-hidden="true">&#127912;</span>
+      <select id="theme" aria-label="The website's theme">
+        <option value="standard">Standard (light)</option>
+        <option value="dark">Dark</option>
+        <option value="high-contrast">High contrast</option>
+        <option value="corporate">Corporate (muted)</option>
+        <option value="blue">Blue</option>
+        <option value="red">Red</option>
+        <option value="green">Green</option>
+        <option value="teal">Teal</option>
+        <option value="purple">Purple</option>
+        <option value="orange">Orange</option>
+        <option value="rose">Rose</option>
+        <option value="indigo">Indigo</option>
+        <option value="gold">Gold</option>
+        <option value="graphite">Graphite</option>
+        <option value="navy">Navy</option>
+        <option value="sand">Sand</option>
+      </select>
+    </label>
   </div>
 </header>
 
 <main id="top">
 <section class="why" aria-label="Why EA Explorer exists">
-  <div class="wrap"><p>Boards approve change they cannot see. EA Explorer shows how strategy, business and technology connect, before the decision.</p></div>
+  <div class="wrap"><p id="why-line" aria-live="polite">Boards approve change they cannot see. EA Explorer shows how strategy, business and technology connect, before the decision.</p>
+    <button class="why-next" id="why-next" type="button" aria-label="Another line" title="Another line">›</button></div>
 </section>
 <section class="hero">
   <div class="wrap">
@@ -345,7 +401,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
         <p class="vd">A year at Protea Insurance in thirty minutes: the repository and its models, a TOGAF project from vision to sign-off, trade-offs, reports and your own AI, on the real screens.</p>
       </div>
     </div>
-    <p class="small-link"><a href="https://www.youtube.com/@ea-explorer-os" target="_blank" rel="noopener">Every video on the YouTube channel ›</a></p>
+    <p class="small-link"><a href="https://www.youtube.com/@ea-explorer-os" target="_blank" rel="noopener">Every video on the YouTube channel</a></p>
   </div>
 </section>
 
@@ -397,6 +453,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
         <h3>What it costs to own</h3>
         <ul>
           <li><b>No licence fees:</b> open source (AGPL-3.0), with no charge per user, per object or per module.</li>
+          <li><b>AGPL-3.0, for your legal team:</b> the licence covers EA Explorer's own code, never your models, documents or other data, which stay yours. Running it inside your organisation, as it is, asks nothing of you. Only if you change EA Explorer's code and let people use that changed version over a network must you offer them the source of your changes. Not legal advice: your counsel has the last word.</li>
           <li><b>What you do pay for:</b> the servers or cloud account it runs on, and the people who run it, or a managed service instead.</li>
           <li><b>Low risk to start:</b> try it on one server or a laptop before any commitment.</li>
           <li><b>No lock-in:</b> your data stays in your own database, open to your tools, so you can leave at any time.</li>
@@ -408,29 +465,14 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
   </div>
 </section>
 
-<section class="proof" aria-labelledby="proof">
-  <div class="wrap">
-    <h2 id="proof">Built from real work</h2>
-    <p class="sub">EA Explorer comes from enterprise architecture work by the people who build it, in the kind of change it is made for.</p>
-    <div class="proof-grid">
-      <article class="proof-item"><span class="tag">Hospitality technology · Djubo</span><h3>A cloud transformation journey</h3><p>Products, applications, data and infrastructure mapped, and the move to the cloud planned in waves, each traced to why it mattered.</p></article>
-      <article class="proof-item"><span class="tag">Education technology · Edumarshal</span><h3>A digital transformation</h3><p>One picture of a many-module product, from capability to code, and a prioritised roadmap of what to change and why.</p></article>
-      <article class="proof-item"><span class="tag">Data platforms · Citta</span><h3>Data architecture for a data platform</h3><p>Domains, data flows, principles and ownership modelled, with every data flow traced end to end.</p></article>
-    </div>
-    <div class="facts">
-      <div class="fact"><b>Open source</b><span>Every line of code on GitHub to read and check</span></div>
-      <div class="fact"><b>Tested</b><span>Thousands of automated checks and an attack test on every release</span></div>
-      <div class="fact"><b>116 videos</b><span>On the YouTube channel, for every task</span></div>
-      <div class="fact"><b>80 tutorials</b><span>And 33 printed guides, free to use</span></div>
-    </div>
-  </div>
-</section>
 
 <section class="cards" aria-labelledby="what">
   <div class="wrap">
     <h2 id="what">What it does</h2>
-    <p class="sub">Tap or click a card to turn it over, and again to turn it back.</p>
-    <div class="grid">
+    <p class="sub">Three at a time: the arrows show the rest. Click a card to open it, click it again to turn it over and back; ✕ puts it away.</p>
+    <div class="carousel">
+    <button class="arrow prev" type="button" aria-label="The previous card">‹</button>
+    <div class="grid track" id="track" tabindex="0" aria-label="What it does: twelve cards, three at a time">
 
       <div class="flip" role="button" tabindex="0" aria-pressed="false">
         <div class="inner">
@@ -440,7 +482,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <p>Your architecture as a governed repository: entities and relationships in forms and grids, from Excel, or
               delivered by other systems, kept private until you commit.</p>
             <ul><li>ArchiMate 4 and TOGAF 10 metamodels, or your own</li><li>Views, diagrams and heat maps drawn from the data</li><li>Wizards to load, check and clean</li></ul>
-            <span class="more">More ↻</span>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>Models in depth</h3>
@@ -468,7 +510,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <p>Architecture projects that follow the TOGAF ADM: phases, steps, deliverables and artifacts, from a
               transformation to agile sprints.</p>
             <ul><li>19 kinds of project, from templates</li><li>Charter, stakeholders, principles, plan</li><li>Sign-off and documents</li></ul>
-            <span class="more">More ↻</span>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>Projects in depth</h3>
@@ -495,7 +537,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <h3>Trade-offs, made in the open</h3>
             <p>Every architecture gives something up. Weigh the options against what matters, choose, and keep the reasons with the signature.</p>
             <ul><li>Weighted criteria traced to the vision and principles</li><li>Options scored, compared, downloaded to Excel</li><li>Signed off as a decision record</li></ul>
-            <span class="more">More ↻</span>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>Trade-offs in depth</h3>
@@ -521,7 +563,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <h3>Set up the practice</h3>
             <p>Run the architecture practice itself as an architecture project, with the twelve questions every new practice has to answer.</p>
             <ul><li>Twelve key questions suggested</li><li>A reminder until each is accepted</li><li>Principles, governance, maturity and KPIs</li></ul>
-            <span class="more">More ↻</span>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>The practice in depth</h3>
@@ -546,7 +588,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <h3>Standards and books</h3>
             <p>Keep the material your architects work from in one place, searched inside: your licensed TOGAF and ArchiMate books, your guides, the regulations.</p>
             <ul><li>TOGAF and ArchiMate books, your licensed copies</li><li>Upload a whole folder or a zip</li><li>Six starter packs, each with its book</li></ul>
-            <span class="more">More ↻</span>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>Reference material in depth</h3>
@@ -573,7 +615,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <p>One command, <code>eax</code>, for everything: start it, back it up, update it, check its health. Every
               admin task also has a screen.</p>
             <ul><li>Backups, restores and a DR pack</li><li>Updates in one step</li><li>Health, alerts and a self-test</li></ul>
-            <span class="more">More ↻</span>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>Administration in depth</h3>
@@ -600,7 +642,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <h3>Try it: the Lab</h3>
             <p>Try it in your browser first, with nothing to install: your own copy, with sample data, in minutes.</p>
             <ul><li>Your own copy, in your browser</li><li>Sample models and projects included</li><li>Then run it your way, or have it run for you</li></ul>
-            <span class="more">More ↻</span>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>The Lab and beyond</h3>
@@ -627,7 +669,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <h3>Templates and industry packs</h3>
             <p>Start from something real: models, projects and documents ready to copy, and industry packs fetched from GitHub.</p>
             <ul><li>A model library to copy from</li><li>Project and document templates</li><li>Industry packs, no new build needed</li></ul>
-            <span class="more">More ↻</span>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>Ready to use</h3>
@@ -655,7 +697,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <p>Connect your own AI assistant through MCP. It works as you, with your permissions, and every change it
               proposes waits for your yes.</p>
             <ul><li>Explore and analyse a model</li><li>Plan projects, write reports</li><li>Scenarios and Monte Carlo</li></ul>
-            <span class="more">More ↻</span>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>AI in depth</h3>
@@ -682,7 +724,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <h3>Enterprise ready</h3>
             <p>What an enterprise needs before it says yes: single sign-on, roles from your directory, and security you can show an auditor.</p>
             <ul><li>Single sign-on, multi-factor sign-in</li><li>Roles from your directory groups</li><li>Backups, disaster recovery, audit trail</li></ul>
-            <span class="more">More ↻</span>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>Enterprise in depth</h3>
@@ -709,7 +751,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <h3>Hosting options</h3>
             <p>Run it where your data must live: your own data centre, your cloud, or one laptop for a single architect.</p>
             <ul><li>Your data centre: one server or several</li><li>Your cloud: AWS or Azure</li><li>EA Explorer Lite: one user, on Windows</li></ul>
-            <span class="more">More ↻</span>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>Where it can run</h3>
@@ -735,7 +777,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
             <h3>Connectors</h3>
             <p>Your repository fed by the systems you already have: configuration, service management, HR and finance data flow in on a schedule, and the architecture flows back out.</p>
             <ul><li>Connect to your existing sources</li><li>Build your own connector with the kit</li><li>OData, REST, webhooks and Excel</li></ul>
-            <span class="more">More ↻</span>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>Connectors in depth</h3>
@@ -756,17 +798,18 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
       </div>
 
     </div>
-
-    <div class="managed">
-      <div>
-        <h2>Managed service and hosting</h2>
-        <p>Rather not run it yourself? EA Explorer can be installed on your own servers or in your own AWS or Azure
-          account, or hosted for you, and looked after: backups, disaster recovery, upgrades and monitoring.</p>
-      </div>
-      <a class="btn linkedin" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Contact for Managed Service and Hosting options</a>
+    <button class="arrow next" type="button" aria-label="The next card">›</button>
     </div>
+
   </div>
 </section>
+<div class="cardzoom" id="cardzoom" role="dialog" aria-modal="true" aria-label="A card of What it does, opened" hidden>
+  <div class="cz-box">
+    <button class="cz-close" type="button" aria-label="Close the card">✕</button>
+    <div class="cz-slot"></div>
+    <p class="cz-hint">Click the card, or press Enter, to turn it over and back. ✕ or Escape closes it.</p>
+  </div>
+</div>
 
 <section class="know" aria-labelledby="know">
   <div class="wrap">
@@ -776,16 +819,22 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
         <p>Every screen, task and guide is in the documentation: How do I pages, printed guides, tutorials and
           videos.</p>
         <div class="actions-row">
-          <a class="btn primary big" href="https://gauravvermaea.github.io/EA-Explorer/">Documentation</a>
-          <a class="btn big" href="https://www.youtube.com/@ea-explorer-os" target="_blank" rel="noopener">YouTube channel</a>
-          <a class="btn big" href="brochures.html">Brochures</a>
+          <a class="btn primary" href="https://gauravvermaea.github.io/EA-Explorer/">Documentation</a>
+          <a class="btn" href="https://www.youtube.com/@ea-explorer-os" target="_blank" rel="noopener">YouTube</a>
+          <a class="btn" href="brochures.html">Brochures</a>
         </div>
+      </div>
+      <div>
+        <h2>Managed service and hosting</h2>
+        <p>Rather not run it yourself? Installed on your own servers or in your own AWS or Azure account, or hosted for
+          you, and looked after: backups, disaster recovery, upgrades and monitoring.</p>
+        <a class="btn linkedin" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting options</a>
       </div>
       <div>
         <h2>Let's talk</h2>
         <p>Questions, a demo for your team, managed hosting, or just to follow what comes next: connect with me on
           LinkedIn.</p>
-        <a class="btn linkedin big" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Connect</a>
+        <a class="btn linkedin" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Connect</a>
       </div>
     </div>
   </div>
@@ -793,35 +842,26 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
 
 <section class="all" aria-labelledby="links">
   <div class="wrap">
-    <h2 id="links">Everything in one place</h2>
-    <p class="sub">Open to read, to use and to change.</p>
+    <h2 id="links">More to read</h2>
+    <p class="sub">What is not already above: open to read, to use and to change.</p>
     <div class="cols">
-      <div><h4>Try and install</h4><ul>
-        <li><a href="https://gauravvermaea.github.io/EA-Explorer/lab.html">The Lab</a></li>
-        <li><a href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">The deploy page</a></li>
+      <div><h4>Install</h4><ul>
         <li><a href="https://gauravvermaea.github.io/EA-Explorer/install/index.html">Install and run</a></li>
         <li><a href="https://github.com/gauravvermaea/EA-Explorer/releases/latest">The latest release</a></li>
       </ul></div>
       <div><h4>Learn</h4><ul>
-        <li><a href="https://gauravvermaea.github.io/EA-Explorer/">Documentation</a></li>
         <li><a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/index.html">How do I</a></li>
         <li><a href="https://gauravvermaea.github.io/EA-Explorer/tutorials/index.html">Tutorials</a></li>
         <li><a href="https://gauravvermaea.github.io/EA-Explorer/printed-guides/index.html">Printed guides</a></li>
-        <li><a href="brochures.html">Brochures and pitch decks</a></li>
       </ul></div>
       <div><h4>Watch</h4><ul>
-        <li><a href="https://youtu.be/N18JiQhTgUY" target="_blank" rel="noopener">EA Explorer: the 30-minute demo</a></li>
-        <li><a href="https://www.youtube.com/watch?v=LA_mnN-Repo" target="_blank" rel="noopener">EA Explorer in two minutes</a></li>
-        <li><a href="https://www.youtube.com/watch?v=y3nf3lEmX08" target="_blank" rel="noopener">The story</a></li>
-        <li><a href="https://www.youtube.com/@ea-explorer-os" target="_blank" rel="noopener">YouTube channel</a></li>
-        <li><a href="https://gauravvermaea.github.io/EA-Explorer/videos.html">Videos on the website</a></li>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/videos.html">Every video on the website</a></li>
         <li><a href="https://github.com/gauravvermaea/EA-Explorer-Videos">The videos as files</a></li>
       </ul></div>
       <div><h4>Open source</h4><ul>
         <li><a href="https://github.com/gauravvermaea/EA-Explorer">EA Explorer on GitHub</a></li>
         <li><a href="https://github.com/gauravvermaea/EA-Explorer-Deploy">The deploy repository</a></li>
         <li><a href="https://github.com/gauravvermaea/EA-Explorer-Tutorials">The tutorials repository</a></li>
-        <li><a href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Contact</a></li>
       </ul></div>
     </div>
   </div>
@@ -934,18 +974,90 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
       b.parentNode.replaceChild(f, b);
     });
   });
-  // the cards: a click or Enter turns one over; a link on the back opens without turning it back
-  document.querySelectorAll(".flip").forEach(function (card) {
-    function turn() {
-      var on = card.classList.toggle("on");
-      card.setAttribute("aria-pressed", on ? "true" : "false");
-    }
-    card.addEventListener("click", function (ev) { if (!ev.target.closest("a")) turn(); });
-    card.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && card.classList.contains("on")) { turn(); return; }
+  // the cards (owner, 28 Dec 2026, 18:45): three at a time with arrows; a click opens one larger, where a click or Enter turns
+  // it over and back as often as wanted; ✕, Escape or a click outside puts it away; a link on the back opens as a link
+  var track = document.getElementById("track"), zoom = document.getElementById("cardzoom");
+  var slot = zoom.querySelector(".cz-slot"), opener = null;
+  var prev = document.querySelector(".carousel .prev"), next = document.querySelector(".carousel .next");
+  function cardStep() { var c = track.querySelector(".flip"); return c ? c.getBoundingClientRect().width + 18 : 300; }
+  function arrows() {
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  }
+  prev.addEventListener("click", function () { track.scrollBy({ left: -cardStep(), behavior: "smooth" }); });
+  next.addEventListener("click", function () { track.scrollBy({ left: cardStep(), behavior: "smooth" }); });
+  track.addEventListener("scroll", arrows, { passive: true });
+  window.addEventListener("resize", arrows);
+  arrows();
+  function closeZoom() {
+    zoom.hidden = true; slot.innerHTML = ""; document.body.style.overflow = "";
+    if (opener) opener.focus();
+  }
+  function openZoom(card) {
+    opener = card;
+    var c = card.cloneNode(true);
+    c.classList.remove("on"); c.setAttribute("aria-pressed", "false"); c.removeAttribute("aria-haspopup");
+    c.setAttribute("aria-label", "Turn the card over");
+    function turn() { var on = c.classList.toggle("on"); c.setAttribute("aria-pressed", on ? "true" : "false"); }
+    c.addEventListener("click", function (ev) { if (!ev.target.closest("a")) turn(); });
+    c.addEventListener("keydown", function (ev) {
       if ((ev.key === "Enter" || ev.key === " ") && !ev.target.closest("a")) { ev.preventDefault(); turn(); }
     });
+    slot.appendChild(c);
+    zoom.hidden = false; document.body.style.overflow = "hidden";
+    c.focus();
+  }
+  track.querySelectorAll(".flip").forEach(function (card) {
+    card.removeAttribute("aria-pressed"); card.setAttribute("aria-haspopup", "dialog");
+    card.addEventListener("click", function (ev) { if (!ev.target.closest("a")) openZoom(card); });
+    card.addEventListener("keydown", function (ev) {
+      if ((ev.key === "Enter" || ev.key === " ") && !ev.target.closest("a")) { ev.preventDefault(); openZoom(card); }
+    });
   });
+  zoom.querySelector(".cz-close").addEventListener("click", closeZoom);
+  zoom.addEventListener("click", function (ev) { if (ev.target === zoom) closeZoom(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !zoom.hidden) closeZoom(); });
+})();
+</script>
+<script>
+// the "Know more" menu: closed by a click elsewhere or Escape (owner, 28 Dec 2026, 18:43)
+(function () {
+  var m = document.querySelector("details.menu");
+  if (!m) return;
+  document.addEventListener("click", function (ev) { if (m.open && !m.contains(ev.target)) m.open = false; });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } });
+})();
+</script>
+<script>
+// the line at the top: one of these at random on each visit, › for the next (owner, 28 Dec 2026, 18:48)
+(function () {
+  var LINES = [
+    "Boards approve change they cannot see. EA Explorer shows how strategy, business and technology connect, before the decision.",
+    "Every system you retire has a process, a team and a contract behind it. See them all before you pull the plug.",
+    "Strategy lives in slides, delivery lives in tickets. EA Explorer keeps the line between them.",
+    "If nobody can say which applications support a capability, nobody can say what a cut will break.",
+    "The cheapest architecture decision is the one you can still change. Make it with the facts in front of you.",
+    "Duplicate applications are found in a repository, not in a budget review a year too late.",
+    "Architecture that lives in one person's head leaves with them. Put it where the whole organisation can find it.",
+    "A roadmap is a promise. EA Explorer shows what each step changes, and who signed it off.",
+    "Diagrams drawn by hand go stale on the day they are drawn. Views drawn from the data stay true.",
+    "Every trade-off gives something up. Write down what, and why, and keep it with the decision.",
+    "Mergers, migrations and moves to the cloud all start with one question: what do we actually have?",
+    "Risk is not knowing what depends on what. Impact analysis is knowing it before the change.",
+    "Your architecture, your data, your servers: open source, with nothing to license and nowhere you are locked in.",
+    "Good governance is not more meetings. It is a record of who decided what, and on what evidence.",
+    "Your AI can answer architecture questions, if it can read your architecture. EA Explorer lets it."
+  ];
+  var line = document.getElementById("why-line"), more = document.getElementById("why-next");
+  if (!line || !more) return;
+  var at = Math.floor(Math.random() * LINES.length);
+  function show(i) {
+    at = (i + LINES.length) % LINES.length;
+    line.style.opacity = 0;
+    setTimeout(function () { line.textContent = LINES[at]; line.style.opacity = 1; }, 180);
+  }
+  line.textContent = LINES[at];
+  more.addEventListener("click", function () { show(at + 1); });
 })();
 </script>
 </body>
