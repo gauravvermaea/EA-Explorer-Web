@@ -249,6 +249,20 @@ section.walkthrough { padding: 10px 0 40px; }
 .cta-band p { margin: 0; font-size: 18px; font-weight: 650; color: var(--ink); }
 .ind-link { margin: 0; font-size: 13.5px; }
 .story { scroll-margin-top: 80px; }
+/* the cards' parts line up across a row: each card takes 13 rows of the grid (owner, 28 Dec 2026, 19:55) */
+@supports (grid-template-rows: subgrid) {
+  .story-grid { row-gap: 0; column-gap: 18px; }
+  .story { display: grid; grid-template-rows: subgrid; grid-row: span 13; row-gap: 0; gap: 0; margin-bottom: 18px; align-content: start; }
+  .story dl { display: contents; }
+  .story > *, .story dt, .story dd { margin: 0; }
+  .story h3 { padding-top: 8px; }
+  .story .who { padding: 4px 0 6px; }
+  .story dt { padding-top: 8px; }
+  .story dd { padding: 2px 0 2px; font-size: 14.5px; }
+  .story dt.gap, .story dd.gap { padding: 0; }
+  .story .ind-link { padding-top: 12px; align-self: end; }
+  .story .in-eax { margin: 8px 0 0; align-self: start; }
+}
 </style>
 </head>
 <body>
@@ -327,7 +341,7 @@ section.walkthrough { padding: 10px 0 40px; }
         <div class="story-top"><span class="tag">Insurance</span></div>
         <h3>A finance transformation</h3>
         <p class="who">A leading insurance provider</p>
-        <dl><dt>The challenge</dt><dd>Finance processes and systems built up over years, slow to close the books and hard to change.</dd><dt>What was done</dt><dd>Mapped finance capabilities, processes and the applications and data behind them; set the target state; ran the transformation as an architecture project with reviews and sign-offs from baseline to target.</dd><dt>The result</dt><dd>A clear target for finance and a governed path to it, with each change linked to the capability it improves.</dd></dl>
+        <dl><dt class="gap" aria-hidden="true"></dt><dd class="gap" aria-hidden="true"></dd><dt>The challenge</dt><dd>Finance processes and systems built up over years, slow to close the books and hard to change.</dd><dt>What was done</dt><dd>Mapped finance capabilities, processes and the applications and data behind them; set the target state; ran the transformation as an architecture project with reviews and sign-offs from baseline to target.</dd><dt>The result</dt><dd>A clear target for finance and a governed path to it, with each change linked to the capability it improves.</dd></dl>
         <p class="ind-link">Industry: <a href="../industries/#insurance">Insurance</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> Value streams, processes, Projects on the ADM, governance</p>
       </article>
@@ -335,7 +349,7 @@ section.walkthrough { padding: 10px 0 40px; }
         <div class="story-top"><span class="tag">Telecommunications</span></div>
         <h3>Setting up an enterprise architecture practice</h3>
         <p class="who">A telecommunications operator</p>
-        <dl><dt>The challenge</dt><dd>Architecture work happened project by project, in slides and spreadsheets, with no shared method or repository.</dd><dt>What was done</dt><dd>Set up the practice: the operating model, roles, principles and architecture board; a metamodel and repository; the TOGAF ADM as the way projects are run; the first models of the estate.</dd><dt>The result</dt><dd>A working architecture practice with one repository, one method and decisions on record.</dd></dl>
+        <dl><dt class="gap" aria-hidden="true"></dt><dd class="gap" aria-hidden="true"></dd><dt>The challenge</dt><dd>Architecture work happened project by project, in slides and spreadsheets, with no shared method or repository.</dd><dt>What was done</dt><dd>Set up the practice: the operating model, roles, principles and architecture board; a metamodel and repository; the TOGAF ADM as the way projects are run; the first models of the estate.</dd><dt>The result</dt><dd>A working architecture practice with one repository, one method and decisions on record.</dd></dl>
         <p class="ind-link">Industry: <a href="../industries/#telecommunications">Telecommunications</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> The repository, metamodel, principles, governance and the ADM</p>
       </article>
@@ -343,7 +357,7 @@ section.walkthrough { padding: 10px 0 40px; }
         <div class="story-top"><span class="tag">Pharmaceuticals</span></div>
         <h3>Capability-based planning for commercial operations</h3>
         <p class="who">A pharmaceutical company</p>
-        <dl><dt>The challenge</dt><dd>Commercial, field-force and incentive processes were supported by many overlapping applications, and investment requests could not be compared.</dd><dt>What was done</dt><dd>Built the business capability map for commercial operations; mapped applications and data to each capability; rated each capability&#x27;s maturity and importance to find where to invest first.</dd><dt>The result</dt><dd>Investment decisions made against one capability map, with overlaps and weak spots in plain sight.</dd></dl>
+        <dl><dt class="gap" aria-hidden="true"></dt><dd class="gap" aria-hidden="true"></dd><dt>The challenge</dt><dd>Commercial, field-force and incentive processes were supported by many overlapping applications, and investment requests could not be compared.</dd><dt>What was done</dt><dd>Built the business capability map for commercial operations; mapped applications and data to each capability; rated each capability&#x27;s maturity and importance to find where to invest first.</dd><dt>The result</dt><dd>Investment decisions made against one capability map, with overlaps and weak spots in plain sight.</dd></dl>
         <p class="ind-link">Industry: <a href="../industries/#pharmaceuticals">Pharmaceuticals</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> Capability maps, maturity, heat maps, application portfolio</p>
       </article>
@@ -351,7 +365,7 @@ section.walkthrough { padding: 10px 0 40px; }
         <div class="story-top"><span class="tag">Pharmaceuticals</span></div>
         <h3>A consolidation journey and platform rationalisation</h3>
         <p class="who">A pharmaceutical company</p>
-        <dl><dt>The challenge</dt><dd>After a period of growth and acquisitions, several platforms did the same work across business units.</dd><dt>What was done</dt><dd>Brought every unit&#x27;s applications and platforms into one repository; compared them capability by capability; decided what to keep, merge or retire; planned the consolidation in steps with its dependencies.</dd><dt>The result</dt><dd>A smaller, simpler platform estate and a consolidation plan every unit signed up to.</dd></dl>
+        <dl><dt class="gap" aria-hidden="true"></dt><dd class="gap" aria-hidden="true"></dd><dt>The challenge</dt><dd>After a period of growth and acquisitions, several platforms did the same work across business units.</dd><dt>What was done</dt><dd>Brought every unit&#x27;s applications and platforms into one repository; compared them capability by capability; decided what to keep, merge or retire; planned the consolidation in steps with its dependencies.</dd><dt>The result</dt><dd>A smaller, simpler platform estate and a consolidation plan every unit signed up to.</dd></dl>
         <p class="ind-link">Industry: <a href="../industries/#pharmaceuticals">Pharmaceuticals</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> Common elements across models, application rationalisation, roadmaps</p>
       </article>
@@ -359,7 +373,7 @@ section.walkthrough { padding: 10px 0 40px; }
         <div class="story-top"><span class="tag">Banking</span></div>
         <h3>A gap analysis</h3>
         <p class="who">A bank</p>
-        <dl><dt>The challenge</dt><dd>Leadership needed to know how far the current estate was from the target it had agreed, and what closing the gap would take.</dd><dt>What was done</dt><dd>Modelled the baseline and the target; ran the gap analysis across business, data, application and technology; turned each gap into work packages and a migration plan.</dd><dt>The result</dt><dd>Every gap named, sized and owned, and a plan leadership could fund with confidence.</dd></dl>
+        <dl><dt class="gap" aria-hidden="true"></dt><dd class="gap" aria-hidden="true"></dd><dt>The challenge</dt><dd>Leadership needed to know how far the current estate was from the target it had agreed, and what closing the gap would take.</dd><dt>What was done</dt><dd>Modelled the baseline and the target; ran the gap analysis across business, data, application and technology; turned each gap into work packages and a migration plan.</dd><dt>The result</dt><dd>Every gap named, sized and owned, and a plan leadership could fund with confidence.</dd></dl>
         <p class="ind-link">Industry: <a href="../industries/#banking">Banking</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> Baseline and target models, gap analysis, migration planning</p>
       </article>
@@ -372,7 +386,7 @@ section.walkthrough { padding: 10px 0 40px; }
   <div class="wrap">
     <div class="cta-band">
       <p>Need a custom walkthrough for your board or architecture committee?</p>
-      <a class="btn primary" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Connect with us on LinkedIn</a>
+      <a class="btn primary" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Connect</a>
     </div>
   </div>
 </section>
