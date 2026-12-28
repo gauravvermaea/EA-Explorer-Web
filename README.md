@@ -4,10 +4,16 @@ The one-page website for [EA Explorer](https://github.com/gauravvermaea/EA-Explo
 architecture platform you run yourself. It is plain HTML and CSS with a few lines of JavaScript: no build, no framework,
 nothing to install.
 
-- `index.html`: the home page (its styles and script inside it).
-- `stories.html`: the success stories, a page of its own (the same look and theme), opened from "Success stories" in the top bar.
-- `brochures.html`: the brochures and pitch decks as PDFs, a page of its own (the same look and theme), opened from
-  "Brochures" in the top bar.
+- `index.html`: the home page (its styles and script inside it), at the site's root.
+- `success-stories/`: the success stories, a page of its own (the same look and theme), at `/success-stories/`.
+- `industries/`: one card per industry pack, each in its own shade: what the industry is, how EA Explorer supports it,
+  what its starter pack holds and its invented worked example, at `/industries/`.
+- `brochures/`: the brochures and pitch decks as PDFs, at `/brochures/`.
+- `stories.html`, `brochures.html`: the old addresses, each sending you on to its new one, so links shared before keep
+  working.
+- `sitemap.xml`, `robots.txt`: for search engines. Each page has its own title, description, canonical address, social
+  cards (Open Graph, Twitter) and structured data (schema.org), and one heading 1 (owner, 28 Dec 2026: "make the pages
+  SEO friendly"). GitHub Pages reads robots.txt only at a domain's root, so submit the sitemap in Google Search Console.
 - `assets/`: the logo.
 - `shots/`: the screens shown at the top of the page (from EA Explorer's documentation, the version line painted out).
 - `collateral/`: the marketing PDFs (flyer, brochure, features and capabilities, executive pitch and four pitch decks by
@@ -17,7 +23,7 @@ nothing to install.
 ## What is on it
 
 - The top bar, the same on every page and in the same order, the page you are on marked (never removed): Home,
-  Success stories, Brochures, Connect (the one highlighted button, the call to action: LinkedIn), Get started at the end
+  Success stories, Industries, Brochures, Connect (the one highlighted button, the call to action: LinkedIn), Get started at the end
   (a menu: Documentation, Launch the Lab, Deploy, Managed hosting); at its right a
   small theme picker: the documentation website's themes (EA Explorer's own), Corporate (muted) unless the visitor chose
   another there or here (owner, 28 Dec 2026: the menu, and the picker no longer above the top bar).
@@ -28,8 +34,8 @@ nothing to install.
 - The eight cards of What it does, in two lines of four (owner, 28 Dec 2026, 19:10 to 19:20): Set up the practice;
   Enterprise ready; Your own AI; Projects on the ADM; Models; Standards, industry packs and libraries; Connectors;
   Trade-offs, made in the open.
-- Success stories (stories.html, its own page): Djubo, Edumarshal and Citta by name, five unnamed clients (insurance, telecoms, two in pharma,
-  a bank), and five cards marked Example (the kind of work EA Explorer supports, not client engagements).
+- Success stories (its own page): Djubo, Edumarshal and Citta by name, and five unnamed clients (insurance, telecoms,
+  two in pharma, a bank). Real work only: the five example cards were taken out (owner, 28 Dec 2026).
 - At the top, beside the opening: the screens with Previous and Next (also the arrow keys and a swipe), each opened full
   screen with a click; then "Watch it", the business case and "For leaders" (outcomes and the cost of owning it).
 - What it does: small cards (each front its title and words; its list when opened); a card clicked opens larger, turned over and back

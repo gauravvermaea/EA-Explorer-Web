@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gauravvermaea.github.io/EA-Explorer-Web/sitemap.xml
