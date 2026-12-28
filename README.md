@@ -17,8 +17,8 @@ nothing to install.
 ## What is on it
 
 - The top bar, the same on every page and in the same order, the page you are on marked (never removed): Home,
-  Get started (a menu: Documentation, Deploy, Managed hosting), Launch the Lab (the one highlighted button, the call to
-  action), Success stories, Brochures; at its right a
+  Launch the Lab (the one highlighted button, the call to action), Success stories, Brochures, Get started (a menu:
+  Documentation, Deploy, Managed hosting); at its right a
   small theme picker: the documentation website's themes (EA Explorer's own), High contrast unless the visitor chose
   another there or here (owner, 28 Dec 2026: the menu, and the picker no longer above the top bar).
 - A link that leaves EA Explorer's websites (YouTube, LinkedIn, GitHub) shows an outward arrow (↗); the documentation,
@@ -36,7 +36,7 @@ nothing to install.
 - What it does: the twelve cards, small, four at a time on a wide screen (each front its title and words; its list when
   opened), arrows on both sides; a card clicked opens larger, turned over and back
   by a click as often as wanted, ✕ to put it away (owner, 28 Dec 2026).
-- Three cards in one line: "Want to know more?" (Documentation, YouTube, Brochures), "Managed service and hosting" and
+- Three cards in one line: "Want to know more?" (Documentation, YouTube), "Managed service and hosting" and
   "Let's talk" (Connect, LinkedIn).
 - "More to read" at the end: only what the page does not already link above (install, the latest release, How do I,
   tutorials, printed guides, every video, the videos as files, the GitHub repositories). "What it costs to own" says what
