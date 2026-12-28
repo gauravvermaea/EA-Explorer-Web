@@ -805,7 +805,7 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
   var saved = null;
   try { saved = localStorage.getItem("eax-site-theme"); } catch (e) { saved = null; }
   function use(t) { document.documentElement.setAttribute("data-theme", t); pick.value = t; }
-  use(saved && pick.querySelector('option[value="' + saved + '"]') ? saved : "high-contrast");
+  use(saved && pick.querySelector('option[value="' + saved + '"]') ? saved : "corporate");   // Corporate (muted) by default (owner, 28 Dec 2026, 19:25)
   pick.addEventListener("change", function () {
     use(pick.value);
     try { localStorage.setItem("eax-site-theme", pick.value); } catch (e) { /* a browser that keeps nothing */ }

@@ -19,7 +19,7 @@ nothing to install.
 - The top bar, the same on every page and in the same order, the page you are on marked (never removed): Home,
   Success stories, Brochures, Connect (the one highlighted button, the call to action: LinkedIn), Get started at the end
   (a menu: Documentation, Launch the Lab, Deploy, Managed hosting); at its right a
-  small theme picker: the documentation website's themes (EA Explorer's own), High contrast unless the visitor chose
+  small theme picker: the documentation website's themes (EA Explorer's own), Corporate (muted) unless the visitor chose
   another there or here (owner, 28 Dec 2026: the menu, and the picker no longer above the top bar).
 - Every link that leaves this website shows an outward arrow (↗): the documentation, the Lab and the deploy page too.
 - The line at the top: one of eight, picked at random on each visit.
