@@ -211,12 +211,12 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01e
 .managed .btn { white-space: normal; text-align: center; }
 
 /* want to know more, and the call to LinkedIn */
-section.know { padding: 10px 0 30px; }
+section.know { padding: 34px 0 30px; scroll-margin-top: 80px; }
 .cta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }   /* three in one line (owner, 28 Dec 2026, 18:46) */
 .cta > div { display: flex; flex-direction: column; }
 .cta > div > .btn, .cta .actions-row { margin-top: auto; align-self: flex-start; }
 .cta > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-.cta h2 { font-size: 20px; margin: 0 0 8px; }
+.cta h3 { font-size: 20px; margin: 0 0 8px; }
 .cta p { color: var(--quiet); margin: 0 0 14px; font-size: 14.5px; }
 .btn.big { padding: 13px 20px; font-size: 16px; }
 .actions-row { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -721,11 +721,13 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
   </div>
 </div>
 
-<section class="know" aria-labelledby="know">
+<section class="know" aria-labelledby="next-steps">
   <div class="wrap">
+    <h2 id="next-steps">Take the next step</h2>
+    <p class="sub">Read more, have it run for you, or talk to us.</p>
     <div class="cta">
       <div>
-        <h2 id="know">Want to know more?</h2>
+        <h3 id="know">Want to know more?</h3>
         <p>Every screen, task and guide is in the documentation: How do I pages, printed guides, tutorials and
           videos.</p>
         <div class="actions-row">
@@ -734,13 +736,13 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
         </div>
       </div>
       <div>
-        <h2>Managed service and hosting</h2>
+        <h3>Managed service and hosting</h3>
         <p>Rather not run it yourself? Installed on your own servers or in your own AWS or Azure account, or hosted for
           you, and looked after: backups, disaster recovery, upgrades and monitoring.</p>
         <a class="btn linkedin" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting options</a>
       </div>
       <div>
-        <h2>Let's talk</h2>
+        <h3>Let's talk</h3>
         <p>Questions, a demo for your team, managed hosting, or just to follow what comes next: connect with us on
           LinkedIn.</p>
         <a class="btn linkedin" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Connect</a>

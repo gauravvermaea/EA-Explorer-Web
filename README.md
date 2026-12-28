@@ -34,7 +34,7 @@ nothing to install.
   screen with a click; then "Watch it", the business case and "For leaders" (outcomes and the cost of owning it).
 - What it does: small cards (each front its title and words; its list when opened); a card clicked opens larger, turned over and back
   by a click as often as wanted, ✕ to put it away (owner, 28 Dec 2026).
-- Three cards in one line: "Want to know more?" (Documentation, YouTube), "Managed service and hosting" and
+- "Take the next step", three cards in one line: "Want to know more?" (Documentation, YouTube), "Managed service and hosting" and
   "Let's talk" (Connect, LinkedIn).
 - "More to read" at the end: only what the page does not already link above (install, the latest release, How do I,
   tutorials, printed guides, every video, the videos as files, the GitHub repositories). "What it costs to own" says what
