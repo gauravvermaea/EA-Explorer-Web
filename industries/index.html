@@ -260,7 +260,7 @@ section.industries { padding: 40px 0 30px; }
 .industry .focus { color: var(--quiet); font-size: 14.5px; }
 /* the industry and the line under it in two colours of their own, as on the success stories (owner, 28 Dec 2026, 19:59) */
 .industry h2 { color: var(--accent); }
-.industry .focus { color: var(--ok); font-weight: 600; }
+.industry .focus { color: var(--accent2, var(--accent)); font-weight: 600; }
 .industry .support { font-size: 14.5px; }
 .industry ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--quiet); }
 .industry li { margin: 3px 0; }
@@ -288,6 +288,23 @@ section.walkthrough { padding: 10px 0 40px; }
   border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; }
 .cta-band p { margin: 0; font-size: 18px; font-weight: 650; color: var(--ink); }
 .industry .stories-link { font-size: 13.5px; }
+/* each theme's second colour, chosen beside its accent and never green: card titles' second line (owner, 28 Dec 2026, 20:01) */
+html[data-theme="standard"] { --accent2: #7a3e9d; }
+html[data-theme="dark"] { --accent2: #d0a6f5; }
+:root, html[data-theme="high-contrast"] { --accent2: #6a1b9a; }
+html[data-theme="corporate"] { --accent2: #6b4a7d; }
+html[data-theme="blue"] { --accent2: #7c3aed; }
+html[data-theme="red"] { --accent2: #8a4b0f; }
+html[data-theme="green"] { --accent2: #1f5f8b; }
+html[data-theme="teal"] { --accent2: #5b3a8c; }
+html[data-theme="purple"] { --accent2: #b8326b; }
+html[data-theme="orange"] { --accent2: #7a2e5c; }
+html[data-theme="rose"] { --accent2: #6b3fb8; }
+html[data-theme="indigo"] { --accent2: #a0306b; }
+html[data-theme="gold"] { --accent2: #7a3e1d; }
+html[data-theme="graphite"] { --accent2: #8a5a2b; }
+html[data-theme="navy"] { --accent2: #8a3b5c; }
+html[data-theme="sand"] { --accent2: #3d5a73; }
 </style>
 </head>
 <body>
