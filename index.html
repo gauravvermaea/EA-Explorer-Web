@@ -155,8 +155,8 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01e
 @media (max-width: 1340px) { .carousel .prev { left: -10px; } .carousel .next { right: -10px; } }
 .grid.track { min-width: 0; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 36px) / 3);
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 6px 4px; }
-/* small cards, five at a time (owner, 28 Dec 2026, 18:50 and 19:15): the front's title and words; its list when opened */
-.grid.track { grid-auto-columns: calc((100% - 56px) / 5); gap: 14px; padding-left: 0; padding-right: 0; }
+/* small cards, eight in two lines of four (owner, 28 Dec 2026, 18:50, 19:15 and 19:20): the front's title and words; its list when opened */
+.grid.track { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; scroll-snap-type: none; gap: 14px; padding: 0; }
 .track .face { padding: 14px; }
 .track .icon { width: 30px; height: 30px; font-size: 16px; margin-bottom: 8px; border-radius: 8px; }
 .track .face h3 { font-size: 15.5px; line-height: 1.3; margin-bottom: 6px; }
@@ -270,10 +270,8 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
   .cta > div { padding: 22px; }
   .cols { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 1100px) { .grid.track { grid-auto-columns: calc((100% - 42px) / 4); } }
-@media (max-width: 960px) { .grid.track { grid-auto-columns: calc((100% - 28px) / 3); } }
-@media (max-width: 900px) { .cta { grid-template-columns: 1fr; } .grid.track { grid-auto-columns: calc((100% - 14px) / 2); } }
-@media (max-width: 640px) { .grid.track { grid-auto-columns: 100%; } .arrow { width: 38px; height: 38px; font-size: 22px; } }
+@media (max-width: 900px) { .cta { grid-template-columns: 1fr; } .grid.track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .grid.track { grid-template-columns: 1fr; } .arrow { width: 38px; height: 38px; font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .inner { transition: none; } html { scroll-behavior: auto; } .grid.track { scroll-behavior: auto; } .cz-box { animation: none; } }
 /* the top bar's "Get started" menu and the compact theme picker (owner, 28 Dec 2026, 18:43) */
 .menu { position: relative; }
@@ -489,10 +487,9 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
 <section class="cards" aria-labelledby="what">
   <div class="wrap">
     <h2 id="what">What it does</h2>
-    <p class="sub">The arrows show the rest. Click a card to open it, click it again to turn it over and back; ✕ puts it away.</p>
+    <p class="sub">Click a card to open it, click it again to turn it over and back; ✕ puts it away.</p>
     <div class="carousel">
-    <button class="arrow prev" type="button" aria-label="The previous card">‹</button>
-    <div class="grid track" id="track" tabindex="0" aria-label="What it does: nine cards">
+    <div class="grid track" id="track" tabindex="0" aria-label="What it does: eight cards">
 
       <div class="flip" role="button" tabindex="0" aria-pressed="false">
         <div class="inner">
@@ -688,32 +685,6 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
       <div class="flip" role="button" tabindex="0" aria-pressed="false">
         <div class="inner">
           <div class="face front">
-            <div class="icon" aria-hidden="true">🖥️</div>
-            <h3>Hosting options</h3>
-            <p>Run it where your data must live: your own data centre, your cloud, or one laptop for a single architect.</p>
-            <ul><li>Your data centre: one server or several</li><li>Your cloud: AWS or Azure</li><li>EA Explorer Lite: one user, on Windows</li></ul>
-            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
-          </div>
-          <div class="face back">
-            <h3>Where it can run</h3>
-            <ul>
-              <li><b>Data centre</b>: on your own servers with Docker: one server, or several reached over SSH; the deploy page writes the install script.</li>
-              <li><b>Cloud</b>: in your own AWS or Azure account, sized for you; your data stays in your tenancy.</li>
-              <li><b>Lite</b>: a single-user version for Windows, in the system tray, for an architect working alone.</li>
-              <li><b>Managed</b>: installed and looked after on your servers or cloud, or hosted for you, with backups, upgrades and monitoring.</li>
-            </ul>
-            <div class="links">
-              <a href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy</a>
-              <a href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting</a>
-              <span class="turn-back" aria-hidden="true">↺ Back</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flip" role="button" tabindex="0" aria-pressed="false">
-        <div class="inner">
-          <div class="face front">
             <div class="icon" aria-hidden="true">⚖️</div>
             <h3>Trade-offs, made in the open</h3>
             <p>Every architecture gives something up. Weigh the options against what matters, choose, and keep the reasons with the signature.</p>
@@ -738,7 +709,6 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
       </div>
 
     </div>
-    <button class="arrow next" type="button" aria-label="The next card">›</button>
     </div>
 
   </div>
@@ -917,17 +887,6 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
   // it over and back as often as wanted; ✕, Escape or a click outside puts it away; a link on the back opens as a link
   var track = document.getElementById("track"), zoom = document.getElementById("cardzoom");
   var slot = zoom.querySelector(".cz-slot"), opener = null;
-  var prev = document.querySelector(".carousel .prev"), next = document.querySelector(".carousel .next");
-  function cardStep() { var c = track.querySelector(".flip"); return c ? c.getBoundingClientRect().width + 14 : 300; }
-  function arrows() {
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-  }
-  prev.addEventListener("click", function () { track.scrollBy({ left: -cardStep(), behavior: "smooth" }); });
-  next.addEventListener("click", function () { track.scrollBy({ left: cardStep(), behavior: "smooth" }); });
-  track.addEventListener("scroll", arrows, { passive: true });
-  window.addEventListener("resize", arrows);
-  arrows();
   function closeZoom() {
     zoom.hidden = true; slot.innerHTML = ""; document.body.style.overflow = "";
     if (opener) opener.focus();

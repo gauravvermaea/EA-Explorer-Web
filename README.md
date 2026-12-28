@@ -25,14 +25,14 @@ nothing to install.
 - The line at the top: one of eight, picked at random on each visit.
 - Watch it, three in one line: "EA Explorer in two minutes", the story (Northwind Insurance) and the 30-minute demo
   (youtu.be/N18JiQhTgUY), each played from YouTube only when pressed; one column on phones.
-- The nine cards of What it does (owner, 28 Dec 2026, 19:10 and 19:15): Set up the practice; Enterprise ready; Your own AI;
-  Projects on the ADM; Models; Standards, industry packs and libraries; Connectors; Hosting options; Trade-offs, made in the open.
+- The eight cards of What it does, in two lines of four (owner, 28 Dec 2026, 19:10 to 19:20): Set up the practice;
+  Enterprise ready; Your own AI; Projects on the ADM; Models; Standards, industry packs and libraries; Connectors;
+  Trade-offs, made in the open.
 - Success stories (stories.html, its own page): Djubo, Edumarshal and Citta by name, five unnamed clients (insurance, telecoms, two in pharma,
   a bank), and five cards marked Example (the kind of work EA Explorer supports, not client engagements).
 - At the top, beside the opening: the screens with Previous and Next (also the arrow keys and a swipe), each opened full
   screen with a click; then "Watch it", the business case and "For leaders" (outcomes and the cost of owning it).
-- What it does: the cards, small, five at a time on a wide screen (each front its title and words; its list when
-  opened), arrows on both sides; a card clicked opens larger, turned over and back
+- What it does: small cards (each front its title and words; its list when opened); a card clicked opens larger, turned over and back
   by a click as often as wanted, ✕ to put it away (owner, 28 Dec 2026).
 - Three cards in one line: "Want to know more?" (Documentation, YouTube), "Managed service and hosting" and
   "Let's talk" (Connect, LinkedIn).
