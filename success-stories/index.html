@@ -241,6 +241,14 @@ a[href^="http"]::after { content: "\00a0\2197"; font-weight: 400; }
 html[data-theme="high-contrast"] .menu-list a { text-decoration: none; }
 html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline; }
 .menu-list a .ext { font-weight: 400; }
+
+/* the closing call (owner, 28 Dec 2026, 19:47) */
+section.walkthrough { padding: 10px 0 40px; }
+.cta-band { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: var(--accent-soft);
+  border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; }
+.cta-band p { margin: 0; font-size: 18px; font-weight: 650; color: var(--ink); }
+.ind-link { margin: 0; font-size: 13.5px; }
+.story { scroll-margin-top: 80px; }
 </style>
 </head>
 <body>
@@ -291,60 +299,68 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
     <h1 id="stories">Success stories</h1>
     <p class="sub">Enterprise architecture work by the people who build EA Explorer, in the kind of change it is made for.</p>
     <div class="story-grid">
-      <article class="story">
+      <article class="story" id="a-cloud-transformation-journey">
         <div class="story-top"><span class="tag">Hospitality technology</span></div>
         <h3>A cloud transformation journey</h3>
         <p class="who"><a href="https://www.djubo.com/" target="_blank" rel="noopener">Djubo</a></p>
         <dl><dt>Who they are</dt><dd>A hotel technology platform: operations, distribution and revenue products sold as one suite to hotels and resorts.</dd><dt>The challenge</dt><dd>Grow the platform and its customer base without the hosting, releases and costs of the existing estate holding it back.</dd><dt>What was done</dt><dd>Mapped the products, their applications, data and infrastructure, and how they depend on each other; set the target cloud architecture and principles; planned the move in waves, each with its risks and what it needed first.</dd><dt>The result</dt><dd>A cloud journey the business and engineering could both follow, step by step, with each move traced to why it mattered.</dd></dl>
+        <p class="ind-link">Industry: <a href="../industries/#hospitality-technology">Hospitality technology</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> Models, impact analysis, migration planning from gaps, roadmaps</p>
       </article>
-      <article class="story">
+      <article class="story" id="a-digital-transformation">
         <div class="story-top"><span class="tag">Education technology</span></div>
         <h3>A digital transformation</h3>
         <p class="who"><a href="https://edumarshal.com/" target="_blank" rel="noopener">Edumarshal</a></p>
         <dl><dt>Who they are</dt><dd>A cloud ERP for schools, colleges and universities: admissions, fees, attendance, examinations, accreditation and more.</dd><dt>The challenge</dt><dd>A broad product with many modules, grown over time, that needed one clear picture to plan its next stage of change.</dd><dt>What was done</dt><dd>Set out the capabilities the platform serves and the modules behind each; found overlaps and gaps; shaped a target architecture and a roadmap of changes in the order the business needed them.</dd><dt>The result</dt><dd>One shared picture of the product, from capability to code, and a prioritised plan of what to change and why.</dd></dl>
+        <p class="ind-link">Industry: <a href="../industries/#education-technology">Education technology</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> Capability maps, heat maps, gap analysis, Projects on the ADM</p>
       </article>
-      <article class="story">
+      <article class="story" id="data-architecture-for-a-data-platform">
         <div class="story-top"><span class="tag">Data platforms</span></div>
         <h3>Data architecture for a data platform</h3>
         <p class="who"><a href="https://citta.ai/" target="_blank" rel="noopener">Citta</a></p>
         <dl><dt>Who they are</dt><dd>A data platform on AWS that gives its users configurable data pipelines, domain models and reports.</dd><dt>The challenge</dt><dd>Customers configure their own pipelines and models, so the platform&#x27;s data architecture has to stay clear as it grows.</dd><dt>What was done</dt><dd>Modelled the platform&#x27;s data architecture: its domains, data objects, flows and the services that move and change the data; set data principles and ownership; linked each part to the applications and infrastructure behind it.</dd><dt>The result</dt><dd>A data architecture the team can explain, extend and govern, with every data flow traced end to end.</dd></dl>
+        <p class="ind-link">Industry: <a href="../industries/#pharmaceuticals">Pharmaceuticals</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> Data architecture views, data ownership and quality checks</p>
       </article>
-      <article class="story">
+      <article class="story" id="a-finance-transformation">
         <div class="story-top"><span class="tag">Insurance</span></div>
         <h3>A finance transformation</h3>
         <p class="who">A leading insurance provider</p>
         <dl><dt>The challenge</dt><dd>Finance processes and systems built up over years, slow to close the books and hard to change.</dd><dt>What was done</dt><dd>Mapped finance capabilities, processes and the applications and data behind them; set the target state; ran the transformation as an architecture project with reviews and sign-offs from baseline to target.</dd><dt>The result</dt><dd>A clear target for finance and a governed path to it, with each change linked to the capability it improves.</dd></dl>
+        <p class="ind-link">Industry: <a href="../industries/#insurance">Insurance</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> Value streams, processes, Projects on the ADM, governance</p>
       </article>
-      <article class="story">
+      <article class="story" id="setting-up-an-enterprise-architecture-practice">
         <div class="story-top"><span class="tag">Telecommunications</span></div>
         <h3>Setting up an enterprise architecture practice</h3>
         <p class="who">A telecommunications operator</p>
         <dl><dt>The challenge</dt><dd>Architecture work happened project by project, in slides and spreadsheets, with no shared method or repository.</dd><dt>What was done</dt><dd>Set up the practice: the operating model, roles, principles and architecture board; a metamodel and repository; the TOGAF ADM as the way projects are run; the first models of the estate.</dd><dt>The result</dt><dd>A working architecture practice with one repository, one method and decisions on record.</dd></dl>
+        <p class="ind-link">Industry: <a href="../industries/#telecommunications">Telecommunications</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> The repository, metamodel, principles, governance and the ADM</p>
       </article>
-      <article class="story">
+      <article class="story" id="capability-based-planning-for-commercial-operations">
         <div class="story-top"><span class="tag">Pharmaceuticals</span></div>
         <h3>Capability-based planning for commercial operations</h3>
         <p class="who">A pharmaceutical company</p>
         <dl><dt>The challenge</dt><dd>Commercial, field-force and incentive processes were supported by many overlapping applications, and investment requests could not be compared.</dd><dt>What was done</dt><dd>Built the business capability map for commercial operations; mapped applications and data to each capability; rated each capability&#x27;s maturity and importance to find where to invest first.</dd><dt>The result</dt><dd>Investment decisions made against one capability map, with overlaps and weak spots in plain sight.</dd></dl>
+        <p class="ind-link">Industry: <a href="../industries/#pharmaceuticals">Pharmaceuticals</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> Capability maps, maturity, heat maps, application portfolio</p>
       </article>
-      <article class="story">
+      <article class="story" id="a-consolidation-journey-and-platform-rationalisation">
         <div class="story-top"><span class="tag">Pharmaceuticals</span></div>
         <h3>A consolidation journey and platform rationalisation</h3>
         <p class="who">A pharmaceutical company</p>
         <dl><dt>The challenge</dt><dd>After a period of growth and acquisitions, several platforms did the same work across business units.</dd><dt>What was done</dt><dd>Brought every unit&#x27;s applications and platforms into one repository; compared them capability by capability; decided what to keep, merge or retire; planned the consolidation in steps with its dependencies.</dd><dt>The result</dt><dd>A smaller, simpler platform estate and a consolidation plan every unit signed up to.</dd></dl>
+        <p class="ind-link">Industry: <a href="../industries/#pharmaceuticals">Pharmaceuticals</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> Common elements across models, application rationalisation, roadmaps</p>
       </article>
-      <article class="story">
+      <article class="story" id="a-gap-analysis">
         <div class="story-top"><span class="tag">Banking</span></div>
         <h3>A gap analysis</h3>
         <p class="who">A bank</p>
         <dl><dt>The challenge</dt><dd>Leadership needed to know how far the current estate was from the target it had agreed, and what closing the gap would take.</dd><dt>What was done</dt><dd>Modelled the baseline and the target; ran the gap analysis across business, data, application and technology; turned each gap into work packages and a migration plan.</dd><dt>The result</dt><dd>Every gap named, sized and owned, and a plan leadership could fund with confidence.</dd></dl>
+        <p class="ind-link">Industry: <a href="../industries/#banking">Banking</a></p>
         <p class="in-eax"><b>In EA Explorer:</b> Baseline and target models, gap analysis, migration planning</p>
       </article>
     </div>
@@ -352,6 +368,14 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
   </div>
 </section>
 
+<section class="walkthrough" aria-label="A walkthrough for your board">
+  <div class="wrap">
+    <div class="cta-band">
+      <p>Need a custom walkthrough for your board or architecture committee?</p>
+      <a class="btn primary" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Connect with us on LinkedIn</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
