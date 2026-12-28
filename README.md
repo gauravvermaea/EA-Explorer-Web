@@ -23,7 +23,7 @@ nothing to install.
   another there or here (owner, 28 Dec 2026: the menu, and the picker no longer above the top bar).
 - A link that leaves EA Explorer's websites (YouTube, LinkedIn, GitHub) shows an outward arrow (↗); the documentation,
   the Lab and the deploy page do not.
-- The line at the top: one of eight, picked at random on each visit; › on its right for the next.
+- The line at the top: one of eight, picked at random on each visit.
 - Watch it, three in one line: "EA Explorer in two minutes", the story (Northwind Insurance) and the 30-minute demo
   (youtu.be/N18JiQhTgUY), each played from YouTube only when pressed; one column on phones.
 - The twelve cards of What it does: Models; Projects on the ADM; Trade-offs, made in
@@ -40,7 +40,7 @@ nothing to install.
   "Let's talk" (Connect, LinkedIn).
 - "More to read" at the end: only what the page does not already link above (install, the latest release, How do I,
   tutorials, printed guides, every video, the videos as files, the GitHub repositories). "What it costs to own" says what
-  AGPL-3.0 asks of an organisation (your data is never covered; running it unchanged asks nothing).
+  AGPL-3.0 asks of an organisation (your data is never covered; using it unchanged, inside or for clients, asks nothing).
 
 It works on phones: one column below 640 pixels wide.
 

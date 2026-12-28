@@ -57,13 +57,7 @@ header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srg
 /* the opening */
 .why { background: var(--accent); color: var(--btn-ink, #fff); padding: 12px 0; font-size: 16px; font-weight: 600; text-align: center; line-height: 1.45; }
 .why p { margin: 0; }
-/* one of many lines, picked at random; › for another (owner, 28 Dec 2026, 18:48) */
-.why .wrap { position: relative; padding-right: 56px; padding-left: 56px; }
-.why-next { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%;
-  border: 1px solid currentColor; background: transparent; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; opacity: .85; }
-.why-next:hover, .why-next:focus-visible { opacity: 1; background: rgba(255,255,255,.15); }
-#why-line { transition: opacity .25s; }
-@media (max-width: 640px) { .why .wrap { padding-left: 16px; } }
+/* one of eight lines, picked at random on each visit (owner, 28 Dec 2026, 18:48 and 18:58) */
 section.case { padding: 44px 0 4px; }
 .case-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 /* each card's heading, problem and answer share rows with the cards beside it, so the line above every answer sits at
@@ -341,8 +335,7 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
 
 <main id="top">
 <section class="why" aria-label="Why EA Explorer exists">
-  <div class="wrap"><p id="why-line" aria-live="polite">Boards approve change they cannot see. EA Explorer shows how strategy, business and technology connect, before the decision.</p>
-    <button class="why-next" id="why-next" type="button" aria-label="Another line" title="Another line">›</button></div>
+  <div class="wrap"><p id="why-line" aria-live="polite">Boards approve change they cannot see. EA Explorer shows how strategy, business and technology connect, before the decision.</p></div>
 </section>
 <section class="hero">
   <div class="wrap">
@@ -468,7 +461,7 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
         <h3>What it costs to own</h3>
         <ul>
           <li><b>No licence fees:</b> open source (AGPL-3.0), with no charge per user, per object or per module.</li>
-          <li><b>AGPL-3.0, for your legal team:</b> the licence covers EA Explorer's own code, never your models, documents or other data, which stay yours. Running it inside your organisation, as it is, asks nothing of you. Only if you change EA Explorer's code and let people use that changed version over a network must you offer them the source of your changes. Not legal advice: your counsel has the last word.</li>
+          <li><b>AGPL-3.0, for your legal team:</b> the licence covers EA Explorer's own code, never your models, documents or other data, which stay yours. Using it as it is asks nothing of you, inside your organisation or for your clients, paid or not. Only if you change EA Explorer's code and let people use that changed version over a network must you offer those people the source of your changes. Your own data and your clients' data are never part of that. Not legal advice: your counsel has the last word.</li>
           <li><b>What you do pay for:</b> the servers or cloud account it runs on, and the people who run it, or a managed service instead.</li>
           <li><b>Low risk to start:</b> try it on one server or a laptop before any commitment.</li>
           <li><b>No lock-in:</b> your data stays in your own database, open to your tools, so you can leave at any time.</li>
@@ -1043,7 +1036,7 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
 })();
 </script>
 <script>
-// the line at the top: one of these at random on each visit, › for the next (owner, 28 Dec 2026, 18:48)
+// the line at the top: one of these at random on each visit (owner, 28 Dec 2026, 18:48; no arrow, 18:58)
 (function () {
   var LINES = [
     "Boards approve change they cannot see. EA Explorer shows how strategy, business and technology connect, before the decision.",
@@ -1055,16 +1048,9 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
     "Diagrams drawn by hand go stale on the day they are drawn. Views drawn from the data stay true.",
     "Every trade-off gives something up. Write down what, and why, and keep it with the decision."
   ];
-  var line = document.getElementById("why-line"), more = document.getElementById("why-next");
-  if (!line || !more) return;
-  var at = Math.floor(Math.random() * LINES.length);
-  function show(i) {
-    at = (i + LINES.length) % LINES.length;
-    line.style.opacity = 0;
-    setTimeout(function () { line.textContent = LINES[at]; line.style.opacity = 1; }, 180);
-  }
-  line.textContent = LINES[at];
-  more.addEventListener("click", function () { show(at + 1); });
+  var line = document.getElementById("why-line");
+  if (!line) return;
+  line.textContent = LINES[Math.floor(Math.random() * LINES.length)];
 })();
 </script>
 </body>
