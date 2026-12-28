@@ -125,6 +125,7 @@ section.proof { padding: 44px 0 4px; }
 /* watch it: a video plays where it is, loaded only when pressed */
 section.watch { padding: 40px 0 0; scroll-margin-top: 80px; }
 .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.vid.wide { grid-column: 1 / -1; }   /* the 30-minute demo, first and full width (owner, 28 Dec 2026) */
 .video { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
 .video iframe { width: 100%; height: 100%; border: 0; display: block; }
 .play { width: 100%; height: 100%; border: 0; cursor: pointer; color: #fff; text-align: left; padding: 24px; font: inherit;
@@ -312,8 +313,18 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
 <section class="watch" aria-labelledby="watch">
   <div class="wrap">
     <h2 id="watch">Watch it</h2>
-    <p class="sub">Two short videos: what EA Explorer is, and a team using it on a real change.</p>
+    <p class="sub">Start with the 30-minute demo; then two short videos: what EA Explorer is, and a team using it on a real change.</p>
     <div class="videos">
+      <div class="vid wide">
+        <div class="video">
+          <button class="play" type="button" data-id="N18JiQhTgUY" aria-label="Play: EA Explorer, the 30-minute demo">
+            <span class="tri" aria-hidden="true">▶</span>
+            <span class="vt">EA Explorer: the 30-minute demo</span>
+            <span class="vs">The whole product, start to finish, at Protea Insurance</span>
+          </button>
+        </div>
+        <p class="vd">A year at Protea Insurance in thirty minutes: the repository and its models, a TOGAF project from vision to sign-off, trade-offs, reports and your own AI, on the real screens.</p>
+      </div>
       <div class="vid">
         <div class="video">
           <button class="play" type="button" data-id="LA_mnN-Repo" aria-label="Play: EA Explorer in two minutes">
@@ -800,6 +811,7 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
         <li><a href="brochures.html">Brochures and pitch decks</a></li>
       </ul></div>
       <div><h4>Watch</h4><ul>
+        <li><a href="https://youtu.be/N18JiQhTgUY" target="_blank" rel="noopener">EA Explorer: the 30-minute demo</a></li>
         <li><a href="https://www.youtube.com/watch?v=LA_mnN-Repo" target="_blank" rel="noopener">EA Explorer in two minutes</a></li>
         <li><a href="https://www.youtube.com/watch?v=y3nf3lEmX08" target="_blank" rel="noopener">The story</a></li>
         <li><a href="https://www.youtube.com/@ea-explorer-os" target="_blank" rel="noopener">YouTube channel</a></li>
