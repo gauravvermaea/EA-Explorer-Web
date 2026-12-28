@@ -149,11 +149,16 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01e
 .sub { color: var(--quiet); margin: 0 0 26px; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 /* What it does: a carousel, three at a time, arrows on both sides (owner, 28 Dec 2026, 18:45) */
-.carousel { display: flex; align-items: center; gap: 10px; }
-.grid.track { flex: 1; min-width: 0; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 36px) / 3);
+/* the cards line up with the cards below: the track takes the full width, the arrows sit outside it (owner, 18:56) */
+.carousel { position: relative; }
+.carousel .arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; }
+.carousel .prev { left: -62px; }
+.carousel .next { right: -62px; }
+@media (max-width: 1340px) { .carousel .prev { left: -10px; } .carousel .next { right: -10px; } }
+.grid.track { min-width: 0; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 36px) / 3);
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 6px 4px; }
 /* smaller cards, four at a time (owner, 28 Dec 2026, 18:50): the front's title and words; its list when opened */
-.grid.track { grid-auto-columns: calc((100% - 42px) / 4); gap: 14px; }
+.grid.track { grid-auto-columns: calc((100% - 54px) / 4); gap: 18px; padding-left: 0; padding-right: 0; }
 .track .face { padding: 18px; }
 .track .icon { width: 36px; height: 36px; font-size: 19px; margin-bottom: 10px; border-radius: 10px; }
 .track .face h3 { font-size: 17px; line-height: 1.3; margin-bottom: 6px; }
@@ -266,8 +271,8 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
   .cta > div { padding: 22px; }
   .cols { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 1060px) { .grid.track { grid-auto-columns: calc((100% - 28px) / 3); } }
-@media (max-width: 900px) { .cta { grid-template-columns: 1fr; } .grid.track { grid-auto-columns: calc((100% - 14px) / 2); } }
+@media (max-width: 1060px) { .grid.track { grid-auto-columns: calc((100% - 36px) / 3); } }
+@media (max-width: 900px) { .cta { grid-template-columns: 1fr; } .grid.track { grid-auto-columns: calc((100% - 18px) / 2); } }
 @media (max-width: 640px) { .grid.track { grid-auto-columns: 100%; } .arrow { width: 38px; height: 38px; font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .inner { transition: none; } html { scroll-behavior: auto; } .grid.track { scroll-behavior: auto; } .cz-box { animation: none; } }
 /* the top bar's "Get started" menu and the compact theme picker (owner, 28 Dec 2026, 18:43) */
