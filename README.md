@@ -6,9 +6,9 @@ nothing to install.
 
 - `index.html`: the home page (its styles and script inside it), at the site's root.
 - `success-stories/`: the success stories, a page of its own (the same look and theme), at `/success-stories/`.
-- `industries/`: one card per industry, each in its own shade (16): the twelve industry packs (what the industry is, how
-  EA Explorer supports it, its starter pack and invented worked example), Banking and Insurance (their starter packs, built
-  in), and Education and Hospitality technology from the success stories; each links its stories, and each story its industry. A call for a
+- `industries/`: one card per industry, each in its own shade (17): the twelve industry packs (what the industry is, how
+  EA Explorer supports it, its starter pack and invented worked example), Banking, Insurance and Digital business (their
+  starter packs, built in), and Education and Hospitality technology from the success stories; each links its stories, and each story its industry. A call for a
   walkthrough ends it and the success stories.
 - `brochures/`: the brochures and pitch decks as PDFs, each with a line on what it is, its pages and who it is for, at
   `/brochures/`.
