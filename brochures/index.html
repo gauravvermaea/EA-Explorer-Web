@@ -236,6 +236,11 @@ a[href^="http"]::after { content: "\00a0\2197"; font-weight: 400; }
 html[data-theme="high-contrast"] .menu-list a { text-decoration: none; }
 html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline; }
 .menu-list a .ext { font-weight: 400; }
+/* the closing call (owner, 28 Dec 2026, 19:47) */
+section.walkthrough { padding: 10px 0 40px; }
+.cta-band { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: var(--accent-soft);
+  border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; }
+.cta-band p { margin: 0; font-size: 18px; font-weight: 650; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -300,6 +305,14 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
   </div>
 </section>
 
+<section class="walkthrough" aria-label="A walkthrough for your board">
+  <div class="wrap">
+    <div class="cta-band">
+      <p>Need a custom walkthrough for your board or architecture committee?</p>
+      <a class="btn primary" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Connect</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
