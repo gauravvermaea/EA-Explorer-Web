@@ -17,8 +17,8 @@ nothing to install.
 ## What is on it
 
 - The top bar, the same on every page and in the same order, the page you are on marked (never removed): Home,
-  Launch the Lab (the one highlighted button, the call to action), Success stories, Brochures, Get started (a menu:
-  Documentation, Deploy, Managed hosting); at its right a
+  Success stories, Brochures, Managed hosting (the one highlighted button, the call to action), Get started at the end (a
+  menu: Documentation, Launch the Lab, Deploy); at its right a
   small theme picker: the documentation website's themes (EA Explorer's own), High contrast unless the visitor chose
   another there or here (owner, 28 Dec 2026: the menu, and the picker no longer above the top bar).
 - A link that leaves EA Explorer's websites (YouTube, LinkedIn, GitHub) shows an outward arrow (↗); the documentation,

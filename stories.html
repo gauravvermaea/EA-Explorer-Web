@@ -226,8 +226,7 @@ section.stories { padding: 34px 0 20px; }
 /* only a link that leaves EA Explorer's websites (gauravvermaea.github.io): YouTube, LinkedIn, GitHub (owner, 18:51) */
 a[href^="http"]:not([href*="gauravvermaea.github.io"])::after { content: "\00a0\2197"; font-weight: 400; }
 .top .menu-list a[href]::after { content: none; }
-.top .btn.cta-lab::after { content: none; }
-.top .btn.cta-lab { padding: 9px 16px; box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent); }
+.top .btn.cta-main { padding: 9px 16px; box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent); }
 html[data-theme="high-contrast"] .menu-list a { text-decoration: none; }
 html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline; }
 .menu-list a .ext { font-weight: 400; }
@@ -239,15 +238,15 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
     <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="">EA Explorer</a>
     <span class="spacer"></span>
     <a class="btn" href="index.html">Home</a>
-    <a class="btn primary cta-lab" href="https://gauravvermaea.github.io/EA-Explorer/lab.html">Launch the Lab ›</a>
     <a class="btn" href="stories.html" aria-current="page">Success stories</a>
     <a class="btn" href="brochures.html">Brochures</a>
+    <a class="btn primary cta-main" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting</a>
     <details class="menu">
       <summary class="btn">Get started</summary>
       <div class="menu-list" role="menu">
         <a role="menuitem" href="https://gauravvermaea.github.io/EA-Explorer/">Documentation<small>Guides, How do I, tutorials, videos</small></a>
+        <a role="menuitem" href="https://gauravvermaea.github.io/EA-Explorer/lab.html">Launch the Lab<small>EA Explorer in your browser, nothing to install</small></a>
         <a role="menuitem" href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy<small>Your install script, for a laptop, a server or the cloud</small></a>
-        <a role="menuitem" href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting <span class="ext" aria-hidden="true">&#8599;</span><small>We run it for you</small></a>
       </div>
     </details>
     <label class="skin compact" title="The website's theme">
