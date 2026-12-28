@@ -19,8 +19,8 @@ nothing to install.
 - The top bar, the same on every page and in the same order, the page you are on marked (never removed): Home,
   Documentation, Launch the Lab, Deploy, Success stories, Brochures, Managed hosting (LinkedIn); above it at
   the top right, the theme picker: the documentation website's themes (EA Explorer's own), High contrast unless the visitor chose another there or here.
-- Watch it: the 30-minute demo first, full width (youtu.be/N18JiQhTgUY), then "EA Explorer in two minutes" and the story
-  (Northwind Insurance), each played from YouTube only when pressed.
+- Watch it, three in one line: "EA Explorer in two minutes", the story (Northwind Insurance) and the 30-minute demo
+  (youtu.be/N18JiQhTgUY), each played from YouTube only when pressed; one column on phones.
 - Twelve cards that turn over when clicked or tapped (or with Enter): Models; Projects on the ADM; Trade-offs, made in
   the open; Set up the practice; Standards and books; Easy to run; Try it: the Lab; Templates and industry packs; Your
   own AI; Enterprise ready; Hosting options; Connectors.
