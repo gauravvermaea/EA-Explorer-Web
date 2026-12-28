@@ -84,8 +84,8 @@ h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 0 0 16px; let
 .pills li { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
 .side { display: grid; gap: 18px; }
 .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 4px 0 16px; }
-.stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-.stat b { display: block; font-size: 34px; color: var(--accent); line-height: 1.1; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+.stat b { display: block; font-size: 30px; color: var(--accent); line-height: 1.1; }
 .stat span { font-size: 13px; color: var(--quiet); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
 /* the four numbers in shades of the theme's own colour, darkest first */
 .stat { border-color: transparent; }
@@ -93,7 +93,11 @@ h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; margin: 0 0 16px; let
 .stat:nth-child(2) { background: color-mix(in srgb, var(--accent) 86%, var(--card)); }
 .stat:nth-child(3) { background: color-mix(in srgb, var(--accent) 30%, var(--card)); }
 .stat:nth-child(4) { background: var(--accent-soft); border-color: var(--line); }
-.stat:nth-child(1) b, .stat:nth-child(1) span, .stat:nth-child(2) b, .stat:nth-child(2) span { color: var(--btn-ink); }
+/* six cards in three lines (owner, 28 Dec 2026, 19:17): dark, light, dark */
+.stat:nth-child(5) { background: var(--accent); }
+.stat:nth-child(6) { background: color-mix(in srgb, var(--accent) 86%, var(--card)); }
+.stat:nth-child(1) b, .stat:nth-child(1) span, .stat:nth-child(2) b, .stat:nth-child(2) span,
+.stat:nth-child(5) b, .stat:nth-child(5) span, .stat:nth-child(6) b, .stat:nth-child(6) span { color: var(--btn-ink); }
 .stat:nth-child(3) b, .stat:nth-child(4) b { color: var(--ink); }
 .stat:nth-child(3) span, .stat:nth-child(4) span { color: var(--ink); opacity: .8; }
 /* for leaders: outcomes and the cost of owning it */
@@ -151,12 +155,13 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01e
 @media (max-width: 1340px) { .carousel .prev { left: -10px; } .carousel .next { right: -10px; } }
 .grid.track { min-width: 0; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 36px) / 3);
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 6px 4px; }
-/* smaller cards, four at a time (owner, 28 Dec 2026, 18:50): the front's title and words; its list when opened */
-.grid.track { grid-auto-columns: calc((100% - 54px) / 4); gap: 18px; padding-left: 0; padding-right: 0; }
-.track .face { padding: 18px; }
-.track .icon { width: 36px; height: 36px; font-size: 19px; margin-bottom: 10px; border-radius: 10px; }
-.track .face h3 { font-size: 17px; line-height: 1.3; margin-bottom: 6px; }
-.track .face p { font-size: 14px; line-height: 1.45; margin-bottom: 10px; }
+/* small cards, five at a time (owner, 28 Dec 2026, 18:50 and 19:15): the front's title and words; its list when opened */
+.grid.track { grid-auto-columns: calc((100% - 56px) / 5); gap: 14px; padding-left: 0; padding-right: 0; }
+.track .face { padding: 14px; }
+.track .icon { width: 30px; height: 30px; font-size: 16px; margin-bottom: 8px; border-radius: 8px; }
+.track .face h3 { font-size: 15.5px; line-height: 1.3; margin-bottom: 6px; }
+.track .face p { font-size: 13px; line-height: 1.45; margin-bottom: 8px; }
+.track .more { font-size: 12px; }
 .track .face ul { display: none; }
 .grid.track::-webkit-scrollbar { display: none; }
 .track > .flip { scroll-snap-align: start; }
@@ -265,8 +270,9 @@ footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space
   .cta > div { padding: 22px; }
   .cols { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 1060px) { .grid.track { grid-auto-columns: calc((100% - 36px) / 3); } }
-@media (max-width: 900px) { .cta { grid-template-columns: 1fr; } .grid.track { grid-auto-columns: calc((100% - 18px) / 2); } }
+@media (max-width: 1100px) { .grid.track { grid-auto-columns: calc((100% - 42px) / 4); } }
+@media (max-width: 960px) { .grid.track { grid-auto-columns: calc((100% - 28px) / 3); } }
+@media (max-width: 900px) { .cta { grid-template-columns: 1fr; } .grid.track { grid-auto-columns: calc((100% - 14px) / 2); } }
 @media (max-width: 640px) { .grid.track { grid-auto-columns: 100%; } .arrow { width: 38px; height: 38px; font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { .inner { transition: none; } html { scroll-behavior: auto; } .grid.track { scroll-behavior: auto; } .cz-box { animation: none; } }
 /* the top bar's "Get started" menu and the compact theme picker (owner, 28 Dec 2026, 18:43) */
@@ -348,8 +354,10 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
       <div class="stats">
         <div class="stat"><b>154</b><span>Reports and dashboards</span></div>
         <div class="stat"><b>58</b><span>Standard views</span></div>
+        <div class="stat"><b>13</b><span>Reference models</span></div>
         <div class="stat"><b>19</b><span>Kinds of project</span></div>
-        <div class="stat"><b>80</b><span>Tutorials</span></div>
+        <div class="stat"><b>12</b><span>Industry packs</span></div>
+        <div class="stat"><b>88</b><span>Tutorials</span></div>
       </div>
       <ul class="pills">
         <li>ArchiMate 4</li><li>TOGAF ADM</li><li>Your own AI</li><li>AGPL-3.0</li>
@@ -541,25 +549,25 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
       <div class="flip" role="button" tabindex="0" aria-pressed="false">
         <div class="inner">
           <div class="face front">
-            <div class="icon" aria-hidden="true">🧩</div>
-            <h3>Models</h3>
-            <p>Your architecture as a governed repository: entities and relationships in forms and grids, from Excel, or
-              delivered by other systems, kept private until you commit.</p>
-            <ul><li>ArchiMate 4 and TOGAF 10 metamodels, or your own</li><li>Views, diagrams and heat maps drawn from the data</li><li>Wizards to load, check and clean</li></ul>
+            <div class="icon" aria-hidden="true">🤖</div>
+            <h3>Your own AI</h3>
+            <p>Connect your own AI assistant through MCP. It works as you, with your permissions, and every change it
+              proposes waits for your yes.</p>
+            <ul><li>Explore and analyse a model</li><li>Plan projects, write reports</li><li>Scenarios and Monte Carlo</li></ul>
             <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
-            <h3>Models in depth</h3>
+            <h3>AI in depth</h3>
             <ul>
-              <li><b>Metamodel</b>: built in or your own, edited, versioned, reviewed and pushed down to every model that uses it.</li>
-              <li><b>Content</b>: data entry forms, a grid like a spreadsheet, Excel and CSV loads with a guide, deliveries from other systems.</li>
-              <li><b>Governed like code</b>: commit, review, tag, compare, copy, split and merge back; parent and child models.</li>
-              <li><b>Views</b>: networks, impact, capability maps, heat maps, matrices, roadmaps and 58 standard views; your own in draw.io.</li>
-              <li><b>Quality</b>: rules, scores, duplicates found and merged, KPIs over time.</li>
+              <li><b>MCP</b>: Claude or any MCP assistant reads, analyses and changes the repository with your roles.</li>
+              <li><b>Safe by design</b>: changes wait for approval; every AI action is logged where you can see it.</li>
+              <li><b>Scenario planning</b>: compare business scenarios and play them out.</li>
+              <li><b>Monte Carlo</b>: studies of roadmaps, business cases and risks.</li>
+              <li><b>Discovery</b>: find what the organisation already has, with your AI.</li>
             </ul>
             <div class="links">
-              <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/index.html">How do I</a>
-              <a href="https://gauravvermaea.github.io/EA-Explorer/tutorials/index.html">Tutorials</a>
+              <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/connect-your-ai-assistant.html">Connect your AI</a>
+              <a href="https://github.com/gauravvermaea/EA-Explorer">GitHub</a>
               <span class="turn-back" aria-hidden="true">↺ Back</span>
             </div>
           </div>
@@ -597,17 +605,45 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
       <div class="flip" role="button" tabindex="0" aria-pressed="false">
         <div class="inner">
           <div class="face front">
+            <div class="icon" aria-hidden="true">🧩</div>
+            <h3>Models</h3>
+            <p>Your architecture as a governed repository: entities and relationships in forms and grids, from Excel, or
+              delivered by other systems, kept private until you commit.</p>
+            <ul><li>ArchiMate 4 and TOGAF 10 metamodels, or your own</li><li>Views, diagrams and heat maps drawn from the data</li><li>Wizards to load, check and clean</li></ul>
+            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
+          </div>
+          <div class="face back">
+            <h3>Models in depth</h3>
+            <ul>
+              <li><b>Metamodel</b>: built in or your own, edited, versioned, reviewed and pushed down to every model that uses it.</li>
+              <li><b>Content</b>: data entry forms, a grid like a spreadsheet, Excel and CSV loads with a guide, deliveries from other systems.</li>
+              <li><b>Governed like code</b>: commit, review, tag, compare, copy, split and merge back; parent and child models.</li>
+              <li><b>Views</b>: networks, impact, capability maps, heat maps, matrices, roadmaps and 58 standard views; your own in draw.io.</li>
+              <li><b>Quality</b>: rules, scores, duplicates found and merged, KPIs over time.</li>
+            </ul>
+            <div class="links">
+              <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/index.html">How do I</a>
+              <a href="https://gauravvermaea.github.io/EA-Explorer/tutorials/index.html">Tutorials</a>
+              <span class="turn-back" aria-hidden="true">↺ Back</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" role="button" tabindex="0" aria-pressed="false">
+        <div class="inner">
+          <div class="face front">
             <div class="icon" aria-hidden="true">📚</div>
             <h3>Standards, industry packs and libraries</h3>
             <p>Start from something real, and keep what your architects work from in one place: your licensed standards, industry packs, and libraries of models and templates.</p>
-            <ul><li>TOGAF and ArchiMate books, your licensed copies</li><li>Six starter industry packs, from GitHub</li><li>Model, project and document templates</li></ul>
+            <ul><li>TOGAF and ArchiMate books, your licensed copies</li><li>Twelve starter industry packs, from GitHub</li><li>Model, project and document templates</li></ul>
             <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
           </div>
           <div class="face back">
             <h3>Standards, packs and libraries in depth</h3>
             <ul>
               <li><b>Your licensed books</b>: the TOGAF Standard and the ArchiMate Specification, kept in your installation only and kept from AI unless your licence allows it; a zip or a whole folder, searched inside.</li>
-              <li><b>Industry packs</b>: Electricity, Manufacturing, Mining and Resources, Retail, Telecommunications, and Oil, Gas and Liquid Fuels, each with its book, workbook and reference model; picked up from a GitHub address, no new build.</li>
+              <li><b>Industry packs</b>: twelve starter packs (Electricity, Finance, Healthcare, HR, Logistics, Manufacturing, Mining and Resources, Oil, Gas and Liquid Fuels, Pharmaceuticals, Public Sector, Retail and Telecommunications), picked up from a GitHub address into the library, no new build; add your own the same way.</li>
               <li><b>Libraries</b>: reference models and common elements, promoted, copied and withdrawn.</li>
               <li><b>Templates</b>: the kinds of project with their phases and deliverables, and documents made from templates; save your own.</li>
               <li><b>Samples</b>: a worked insurance estate to learn on, used by the tutorials.</li>
@@ -669,34 +705,6 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
             <div class="links">
               <a href="https://gauravvermaea.github.io/EA-Explorer-Deploy/">Deploy</a>
               <a href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Managed hosting</a>
-              <span class="turn-back" aria-hidden="true">↺ Back</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flip" role="button" tabindex="0" aria-pressed="false">
-        <div class="inner">
-          <div class="face front">
-            <div class="icon" aria-hidden="true">🤖</div>
-            <h3>Your own AI</h3>
-            <p>Connect your own AI assistant through MCP. It works as you, with your permissions, and every change it
-              proposes waits for your yes.</p>
-            <ul><li>Explore and analyse a model</li><li>Plan projects, write reports</li><li>Scenarios and Monte Carlo</li></ul>
-            <span class="more"><span class="in-track">Open ⤢</span><span class="in-zoom">Turn over ↻</span></span>
-          </div>
-          <div class="face back">
-            <h3>AI in depth</h3>
-            <ul>
-              <li><b>MCP</b>: Claude or any MCP assistant reads, analyses and changes the repository with your roles.</li>
-              <li><b>Safe by design</b>: changes wait for approval; every AI action is logged where you can see it.</li>
-              <li><b>Scenario planning</b>: compare business scenarios and play them out.</li>
-              <li><b>Monte Carlo</b>: studies of roadmaps, business cases and risks.</li>
-              <li><b>Discovery</b>: find what the organisation already has, with your AI.</li>
-            </ul>
-            <div class="links">
-              <a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/connect-your-ai-assistant.html">Connect your AI</a>
-              <a href="https://github.com/gauravvermaea/EA-Explorer">GitHub</a>
               <span class="turn-back" aria-hidden="true">↺ Back</span>
             </div>
           </div>
@@ -910,7 +918,7 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
   var track = document.getElementById("track"), zoom = document.getElementById("cardzoom");
   var slot = zoom.querySelector(".cz-slot"), opener = null;
   var prev = document.querySelector(".carousel .prev"), next = document.querySelector(".carousel .next");
-  function cardStep() { var c = track.querySelector(".flip"); return c ? c.getBoundingClientRect().width + 18 : 300; }
+  function cardStep() { var c = track.querySelector(".flip"); return c ? c.getBoundingClientRect().width + 14 : 300; }
   function arrows() {
     prev.disabled = track.scrollLeft <= 2;
     next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
