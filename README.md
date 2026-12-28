@@ -17,10 +17,13 @@ nothing to install.
 ## What is on it
 
 - The top bar, the same on every page and in the same order, the page you are on marked (never removed): Home,
-  Know more (a menu: Documentation, Launch the Lab, Deploy, Managed hosting), Success stories, Brochures; at its right a
+  Get started (a menu: Documentation, Deploy, Managed hosting), Launch the Lab (the one highlighted button, the call to
+  action), Success stories, Brochures; at its right a
   small theme picker: the documentation website's themes (EA Explorer's own), High contrast unless the visitor chose
   another there or here (owner, 28 Dec 2026: the menu, and the picker no longer above the top bar).
-- Every link that leaves this site shows an outward arrow (↗).
+- A link that leaves EA Explorer's websites (YouTube, LinkedIn, GitHub) shows an outward arrow (↗); the documentation,
+  the Lab and the deploy page do not.
+- The line at the top: one of eight, picked at random on each visit; › on its right for the next.
 - Watch it, three in one line: "EA Explorer in two minutes", the story (Northwind Insurance) and the 30-minute demo
   (youtu.be/N18JiQhTgUY), each played from YouTube only when pressed; one column on phones.
 - The twelve cards of What it does: Models; Projects on the ADM; Trade-offs, made in
@@ -30,7 +33,8 @@ nothing to install.
   a bank), and five cards marked Example (the kind of work EA Explorer supports, not client engagements).
 - At the top, beside the opening: the screens with Previous and Next (also the arrow keys and a swipe), each opened full
   screen with a click; then "Watch it", the business case and "For leaders" (outcomes and the cost of owning it).
-- What it does: the twelve cards three at a time, arrows on both sides; a card clicked opens larger, turned over and back
+- What it does: the twelve cards, small, four at a time on a wide screen (each front its title and words; its list when
+  opened), arrows on both sides; a card clicked opens larger, turned over and back
   by a click as often as wanted, ✕ to put it away (owner, 28 Dec 2026).
 - Three cards in one line: "Want to know more?" (Documentation, YouTube, Brochures), "Managed service and hosting" and
   "Let's talk" (Connect, LinkedIn).
