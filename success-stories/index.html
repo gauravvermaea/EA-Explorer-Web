@@ -180,6 +180,9 @@ section.all { padding: 20px 0 40px; }
 .cols a:hover { color: var(--accent); border-color: var(--accent); }
 footer { border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--quiet); font-size: 14px; }
 footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+footer .foot-links { display: block; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+footer .foot-cols { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 960px) { footer .foot-cols { grid-template-columns: repeat(2, 1fr); } }
 
 /* phones and small tablets */
 @media (max-width: 960px) {
@@ -415,7 +418,37 @@ html[data-theme="sand"] { --accent2: #3d5a73; }
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="wrap foot-links" aria-label="Every page of this site, and more to read">
+    <div class="cols foot-cols">
+      <div><h4>This site</h4><ul>
+        <li><a href="../">Home</a></li>
+        <li><a href="../success-stories/">Success stories</a></li>
+        <li><a href="../industries/">Industries</a></li>
+        <li><a href="../brochures/">Brochures</a></li>
+      </ul></div>
+      <div><h4>Install</h4><ul>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/install/index.html">Install and run</a></li>
+        <li><a href="https://github.com/gauravvermaea/EA-Explorer/releases/latest">The latest release</a></li>
+      </ul></div>
+      <div><h4>Learn</h4><ul>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/how-do-i/index.html">How do I</a></li>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/tutorials/index.html">Tutorials</a></li>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/printed-guides/index.html">Printed guides</a></li>
+      </ul></div>
+      <div><h4>Watch</h4><ul>
+        <li><a href="https://gauravvermaea.github.io/EA-Explorer/videos.html">Every video on the website</a></li>
+        <li><a href="https://www.youtube.com/@ea-explorer-os" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://github.com/gauravvermaea/EA-Explorer-Videos">The videos as files</a></li>
+      </ul></div>
+      <div><h4>Open source</h4><ul>
+        <li><a href="https://github.com/gauravvermaea/EA-Explorer">EA Explorer on GitHub</a></li>
+        <li><a href="https://github.com/gauravvermaea/EA-Explorer-Deploy">The deploy repository</a></li>
+        <li><a href="https://github.com/gauravvermaea/EA-Explorer-Tutorials">The tutorials repository</a></li>
+        <li><a href="https://www.linkedin.com/in/gaurav-verma-2b8b141b/" target="_blank" rel="noopener">Talk to us on LinkedIn</a></li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="wrap foot-line">
     <span>EA Explorer is open source (AGPL-3.0). ArchiMate and TOGAF are registered trademarks of The Open Group.</span>
     <a href="https://github.com/gauravvermaea/EA-Explorer">github.com/gauravvermaea/EA-Explorer</a>
   </div>
