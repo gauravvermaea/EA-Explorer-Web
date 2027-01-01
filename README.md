@@ -34,11 +34,12 @@ nothing to install.
 - The line at the top: one of eight, picked at random on each visit.
 - Watch it, three in one line: "EA Explorer in two minutes", the story (Northwind Insurance) and the 30-minute demo
   (youtu.be/N18JiQhTgUY), each played from YouTube only when pressed; one column on phones.
-- What it does, one showcase (owner, 1 Jan 2027, 12:40): eight pills across the top (Practice Setup, Enterprise Ready, Your
-  Own AI, TOGAF ADM, Models, Standards & Packs, Connectors, Trade-offs); the one chosen shows its headline, summary, the
-  details and its links on the left, and a screen (opened full size with a click) or a diagram on the right. Every panel
-  is in the page, those not chosen hidden, so search engines read them all; the pills work as tabs (arrow keys, Home,
-  End), and #what-ai (and the like) opens one. Without a script, every panel is shown.
+- What you get, one showcase (owner, 1 Jan 2027, 12:40 to 12:51; was What it does): eight pills across the top (Practice
+  Setup, Enterprise Ready, Your Own AI, TOGAF ADM, Models, Standards & Packs, Connectors, Trade-offs); the one chosen shows
+  its headline, summary, the details and its links on the left, and an infographic of its own on the right, drawn in the
+  page (no screenshots: the screens are at the top). Every panel is in the page, those not chosen hidden, so search
+  engines read them all; the pills work as tabs (arrow keys, Home, End), and #what-ai (and the like) opens one. Without a
+  script, every panel is shown.
 - Success stories (its own page): Djubo, Edumarshal and Citta by name, and five unnamed clients (insurance, telecoms,
   two in pharma, a bank). Real work only: the five example cards were taken out (owner, 28 Dec 2026).
 - At the top, beside the opening: the screens with Previous and Next (also the arrow keys and a swipe), each opened full
