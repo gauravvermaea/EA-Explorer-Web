@@ -34,15 +34,15 @@ nothing to install.
 - The line at the top: one of eight, picked at random on each visit.
 - Watch it, three in one line: "EA Explorer in two minutes", the story (Northwind Insurance) and the 30-minute demo
   (youtu.be/N18JiQhTgUY), each played from YouTube only when pressed; one column on phones.
-- The eight cards of What it does, in two lines of four (owner, 28 Dec 2026, 19:10 to 19:20): Set up the practice;
-  Enterprise ready; Your own AI; Projects on the ADM; Models; Standards, industry packs and libraries; Connectors;
-  Trade-offs, made in the open.
+- What it does, one showcase (owner, 1 Jan 2027, 12:40): eight pills across the top (Practice Setup, Enterprise Ready, Your
+  Own AI, TOGAF ADM, Models, Standards & Packs, Connectors, Trade-offs); the one chosen shows its headline, summary, the
+  details and its links on the left, and a screen (opened full size with a click) or a diagram on the right. Every panel
+  is in the page, those not chosen hidden, so search engines read them all; the pills work as tabs (arrow keys, Home,
+  End), and #what-ai (and the like) opens one. Without a script, every panel is shown.
 - Success stories (its own page): Djubo, Edumarshal and Citta by name, and five unnamed clients (insurance, telecoms,
   two in pharma, a bank). Real work only: the five example cards were taken out (owner, 28 Dec 2026).
 - At the top, beside the opening: the screens with Previous and Next (also the arrow keys and a swipe), each opened full
   screen with a click; then "Watch it", the business case and "For leaders" (outcomes and the cost of owning it).
-- What it does: small cards (each front its title and words; its list when opened); a card clicked opens larger, turned over and back
-  by a click as often as wanted, ✕ to put it away (owner, 28 Dec 2026).
 - "Take the next step", three cards in one line: "Want to know more?" (Documentation, YouTube), "Managed service and hosting" and
   "Let's talk" (Connect, LinkedIn).
 - "More to read" at the end: only what the page does not already link above (install, the latest release, How do I,
