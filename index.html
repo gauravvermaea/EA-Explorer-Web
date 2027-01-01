@@ -184,17 +184,35 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01e
 .sc-arrow { text-align: center; color: var(--accent); font-weight: 800; font-size: 18px; line-height: 1; }
 .ig-flow { display: flex; flex-direction: column; gap: 6px; }
 .ig-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.ig-tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
-.ig-tile b { font-size: 20px; color: var(--accent); line-height: 1.2; }
+.ig-tile { border: 1px solid; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; position: relative; }
+.ig-tile b { font-size: 20px; line-height: 1.2; }
+.ig-tile .ig-ticon { font-size: 30px; line-height: 1; margin-bottom: 4px; color: inherit; }
+.ig-tile.c1, .ig-layer.c1 { background: #fff7d6; border-color: #f59e0b; } .ig-tile.c1 b { color: #b45309; }
+.ig-tile.c2, .ig-layer.c2 { background: #e8f1ff; border-color: #3b82f6; } .ig-tile.c2 b { color: #1d4ed8; }
+.ig-tile.c3, .ig-layer.c3 { background: #e9fbef; border-color: #22c55e; } .ig-tile.c3 b { color: #15803d; }
+.ig-tile.c4, .ig-layer.c4 { background: #f3e8ff; border-color: #a855f7; } .ig-tile.c4 b { color: #7e22ce; }
+.ig-layer.c5 { background: #ffe4e6; border-color: #f43f5e; }
+.ig-tile span:last-child, .ig-layer div span { color: #475569 !important; }
 .ig-tile span, .ig-layer span, .ig-centre span, .ig-hub span, .ig-phase span { color: var(--quiet); font-size: 13.5px; }
 .ig-layers { display: flex; flex-direction: column; gap: 6px; }
-.ig-layer { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 10px;
-  padding: 10px 14px; margin-left: calc(var(--i) * 12px); display: flex; flex-direction: column; }
+.ig-layer { border: 1px solid; border-left-width: 6px; border-radius: 10px; padding: 9px 14px; margin-left: calc(var(--i) * 12px);
+  display: flex; gap: 12px; align-items: center; }
+.ig-layer div { display: flex; flex-direction: column; }
+.ig-layer b { color: #0f172a; }
+.ig-licon { font-size: 24px; width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none;
+  box-shadow: 0 2px 6px rgba(15,27,48,.12); }
 .ig-adm { position: relative; aspect-ratio: 1 / 1; max-width: 440px; margin: 0 auto; }
 .ig-adm::before { content: ""; position: absolute; inset: 10%; border: 3px dashed var(--accent); border-radius: 50%; opacity: .45; }
 .ig-phase { position: absolute; transform: translate(-50%, -50%); width: 26%; text-align: center; background: var(--card);
   border: 1px solid var(--line); border-radius: 10px; padding: 6px 4px; display: flex; flex-direction: column; }
-.ig-phase b { color: var(--accent); font-size: 16px; }
+.ig-phase b { font-size: 16px; }
+.ig-phase.g0, .ig-admkey .g0 { background: #f1f5f9; border-color: #64748b; } .ig-phase.g0 b { color: #334155; }
+.ig-phase.g1, .ig-admkey .g1 { background: #e8f1ff; border-color: #3b82f6; } .ig-phase.g1 b { color: #1d4ed8; }
+.ig-phase.g2, .ig-admkey .g2 { background: #fff7d6; border-color: #f59e0b; } .ig-phase.g2 b { color: #b45309; }
+.ig-phase.g3, .ig-admkey .g3 { background: #e9fbef; border-color: #22c55e; } .ig-phase.g3 b { color: #15803d; }
+.ig-phase span { color: #475569 !important; }
+.ig-admkey { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+.ig-admkey span { border: 1px solid; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 650; color: #0f172a; }
 .ig-phase span { font-size: 11.5px; line-height: 1.25; }
 .ig-hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 34%; text-align: center;
   background: var(--accent); color: #fff; border-radius: 50%; aspect-ratio: 1 / 1; display: flex; flex-direction: column;
@@ -203,16 +221,24 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01e
 .ig-hubrow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 8px; align-items: center; }
 .ig-col { display: flex; flex-direction: column; gap: 6px; }
 .ig-coltitle { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--quiet); }
-.ig-chip { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-size: 13px; font-weight: 600; }
-.ig-centre { background: var(--accent); color: #fff; border-radius: 14px; padding: 14px 10px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+.ig-chip { border: 1px solid; border-radius: 8px; padding: 7px 9px; font-size: 13px; font-weight: 600; display: flex; gap: 7px; align-items: center; color: #0f172a; }
+.ig-col.in .ig-chip { background: #e8f1ff; border-color: #3b82f6; }
+.ig-col.out .ig-chip { background: #e9fbef; border-color: #22c55e; }
+.ig-centre { background: radial-gradient(circle at 30% 20%, #5b8def, var(--accent)); color: #fff; border-radius: 16px; padding: 16px 10px;
+  text-align: center; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 0 0 6px var(--accent-soft), 0 10px 24px rgba(15,27,48,.25); }
+.ig-centre .ig-cicon { font-size: 30px; color: #fff; }
 .ig-centre span { color: rgba(255,255,255,.85); }
 .ig-harrow { color: var(--accent); font-weight: 800; font-size: 20px; }
 .ig-matrix { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; }
 .ig-matrix th, .ig-matrix td { padding: 9px 12px; text-align: center; border-bottom: 1px solid var(--line); }
 .ig-matrix th[scope="row"] { text-align: left; }
-.ig-matrix thead th { background: var(--accent-soft); font-size: 12.5px; }
+.ig-matrix thead th { background: var(--accent); color: #fff; font-size: 12.5px; }
+.ig-weight { color: #f59e0b; letter-spacing: 1px; font-size: 12px; }
+.ig-score { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-weight: 800; color: #0f172a; }
+.ig-score.s1 { background: #fecaca; } .ig-score.s2 { background: #fed7aa; } .ig-score.s3 { background: #fef08a; }
+.ig-score.s4 { background: #bbf7d0; } .ig-score.s5 { background: #86efac; }
 .ig-matrix .ig-total th, .ig-matrix .ig-total td { font-weight: 800; border-bottom: 0; }
-.ig-matrix .ig-win { color: #fff; background: var(--accent); }
+.ig-matrix .ig-win { color: #fff; background: #16a34a; }
 .ig-note { margin: 10px 0 0; color: var(--quiet); font-size: 13.5px; text-align: center; }
 .sc-visual figcaption { margin-top: 10px; font-weight: 600; font-size: 15px; }
 .ai-wrap { display: flex; flex-direction: column; gap: 14px; }
@@ -578,7 +604,7 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
         </div>
       </div>
       <figure class="sc-visual">
-        <div class="sc-diagram" role="img" aria-label="Setting up the practice: from twelve questions to a working practice"><div class="ig-tiles"><div class="ig-tile"><b>12</b><span>key questions every new practice answers, suggested for you</span></div><div class="ig-tile"><b>Accepted</b><span>each answer counts once the person who asked accepts it</span></div><div class="ig-tile"><b>Principles and governance</b><span>from the library, the board&#x27;s way of working in the log</span></div><div class="ig-tile"><b>Maturity and KPIs</b><span>an assessment, and KPIs with their baselines</span></div></div></div>
+        <div class="sc-diagram" role="img" aria-label="Setting up the practice: from twelve questions to a working practice"><div class="ig-tiles"><div class="ig-tile c1"><span class="ig-ticon" aria-hidden="true">❓</span><b>12</b><span>key questions every new practice answers, suggested for you</span></div><div class="ig-tile c2"><span class="ig-ticon" aria-hidden="true">🤝</span><b>Accepted</b><span>each answer counts once the person who asked accepts it</span></div><div class="ig-tile c3"><span class="ig-ticon" aria-hidden="true">🏛️</span><b>Principles and governance</b><span>from the library, the board&#x27;s way of working in the log</span></div><div class="ig-tile c4"><span class="ig-ticon" aria-hidden="true">📈</span><b>Maturity and KPIs</b><span>an assessment, and KPIs with their baselines</span></div></div></div>
         <figcaption>Setting up the practice: from twelve questions to a working practice</figcaption>
       </figure>
     </div>
@@ -599,7 +625,7 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
         </div>
       </div>
       <figure class="sc-visual">
-        <div class="sc-diagram" role="img" aria-label="Enterprise ready, layer by layer"><div class="ig-layers"><div class="ig-layer" style="--i:0"><b>Sign-in</b><span>single sign-on and MFA: Keycloak with AD, LDAP, SAML or OpenID Connect</span></div><div class="ig-layer" style="--i:1"><b>Access</b><span>roles for the installation, each model and each project, from your directory</span></div><div class="ig-layer" style="--i:2"><b>Security</b><span>IP allow list, your own certificate, secrets rotated and never shown</span></div><div class="ig-layer" style="--i:3"><b>Resilience</b><span>backups checked by restoring them, a DR site, a monthly drill</span></div><div class="ig-layer" style="--i:4"><b>Accountability</b><span>every change with who and why, sign-offs, a log of every AI action</span></div></div></div>
+        <div class="sc-diagram" role="img" aria-label="Enterprise ready, layer by layer"><div class="ig-layers"><div class="ig-layer c1" style="--i:0"><span class="ig-licon" aria-hidden="true">🔐</span><div><b>Sign-in</b><span>single sign-on and MFA: Keycloak with AD, LDAP, SAML or OpenID Connect</span></div></div><div class="ig-layer c2" style="--i:1"><span class="ig-licon" aria-hidden="true">👥</span><div><b>Access</b><span>roles for the installation, each model and each project, from your directory</span></div></div><div class="ig-layer c3" style="--i:2"><span class="ig-licon" aria-hidden="true">🛡️</span><div><b>Security</b><span>IP allow list, your own certificate, secrets rotated and never shown</span></div></div><div class="ig-layer c4" style="--i:3"><span class="ig-licon" aria-hidden="true">💾</span><div><b>Resilience</b><span>backups checked by restoring them, a DR site, a monthly drill</span></div></div><div class="ig-layer c5" style="--i:4"><span class="ig-licon" aria-hidden="true">📜</span><div><b>Accountability</b><span>every change with who and why, sign-offs, a log of every AI action</span></div></div></div></div>
         <figcaption>Enterprise ready, layer by layer</figcaption>
       </figure>
     </div>
@@ -641,7 +667,7 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
         </div>
       </div>
       <figure class="sc-visual">
-        <div class="sc-diagram" role="img" aria-label="The TOGAF ADM: every phase a step of the project, requirements at the centre"><div class="ig-adm"><div class="ig-phase" style="left:50.0%;top:10.0%"><b>P</b><span>Preliminary</span></div><div class="ig-phase" style="left:75.7%;top:19.4%"><b>A</b><span>Vision</span></div><div class="ig-phase" style="left:89.4%;top:43.1%"><b>B</b><span>Business</span></div><div class="ig-phase" style="left:84.6%;top:70.0%"><b>C</b><span>Information systems</span></div><div class="ig-phase" style="left:63.7%;top:87.6%"><b>D</b><span>Technology</span></div><div class="ig-phase" style="left:36.3%;top:87.6%"><b>E</b><span>Opportunities and solutions</span></div><div class="ig-phase" style="left:15.4%;top:70.0%"><b>F</b><span>Migration planning</span></div><div class="ig-phase" style="left:10.6%;top:43.1%"><b>G</b><span>Implementation governance</span></div><div class="ig-phase" style="left:24.3%;top:19.4%"><b>H</b><span>Change management</span></div><div class="ig-hub"><b>Requirements</b><span>at the centre of every phase</span></div></div></div>
+        <div class="sc-diagram" role="img" aria-label="The TOGAF ADM: every phase a step of the project, requirements at the centre"><div class="ig-adm"><div class="ig-phase g0" style="left:50.0%;top:10.0%"><b>P</b><span>Preliminary</span></div><div class="ig-phase g1" style="left:75.7%;top:19.4%"><b>A</b><span>Vision</span></div><div class="ig-phase g1" style="left:89.4%;top:43.1%"><b>B</b><span>Business</span></div><div class="ig-phase g1" style="left:84.6%;top:70.0%"><b>C</b><span>Information systems</span></div><div class="ig-phase g1" style="left:63.7%;top:87.6%"><b>D</b><span>Technology</span></div><div class="ig-phase g2" style="left:36.3%;top:87.6%"><b>E</b><span>Opportunities and solutions</span></div><div class="ig-phase g2" style="left:15.4%;top:70.0%"><b>F</b><span>Migration planning</span></div><div class="ig-phase g3" style="left:10.6%;top:43.1%"><b>G</b><span>Implementation governance</span></div><div class="ig-phase g3" style="left:24.3%;top:19.4%"><b>H</b><span>Change management</span></div><div class="ig-hub"><b>Requirements</b><span>at the centre of every phase</span></div></div><div class="ig-admkey"><span class="g0">Preliminary</span><span class="g1">Architecture A to D</span><span class="g2">Planning E and F</span><span class="g3">Governance G and H</span></div></div>
         <figcaption>The TOGAF ADM: every phase a step of the project, requirements at the centre</figcaption>
       </figure>
     </div>
@@ -684,7 +710,7 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
         </div>
       </div>
       <figure class="sc-visual">
-        <div class="sc-diagram" role="img" aria-label="Standards, packs and libraries: start from something real"><div class="ig-tiles"><div class="ig-tile"><b>15</b><span>industry starter packs, three built in, the rest from GitHub</span></div><div class="ig-tile"><b>Your licensed books</b><span>TOGAF and ArchiMate, kept in your installation, kept from AI</span></div><div class="ig-tile"><b>Libraries</b><span>reference models and common elements, promoted and withdrawn</span></div><div class="ig-tile"><b>Templates</b><span>kinds of project and documents; save your own</span></div></div></div>
+        <div class="sc-diagram" role="img" aria-label="Standards, packs and libraries: start from something real"><div class="ig-tiles"><div class="ig-tile c1"><span class="ig-ticon" aria-hidden="true">🏭</span><b>15</b><span>industry starter packs, three built in, the rest from GitHub</span></div><div class="ig-tile c2"><span class="ig-ticon" aria-hidden="true">📚</span><b>Your licensed books</b><span>TOGAF and ArchiMate, kept in your installation, kept from AI</span></div><div class="ig-tile c3"><span class="ig-ticon" aria-hidden="true">🧱</span><b>Libraries</b><span>reference models and common elements, promoted and withdrawn</span></div><div class="ig-tile c4"><span class="ig-ticon" aria-hidden="true">🗂️</span><b>Templates</b><span>kinds of project and documents; save your own</span></div></div></div>
         <figcaption>Standards, packs and libraries: start from something real</figcaption>
       </figure>
     </div>
@@ -705,7 +731,7 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
         </div>
       </div>
       <figure class="sc-visual">
-        <div class="sc-diagram" role="img" aria-label="Data in from the systems you have; the architecture back out"><div class="ig-hubrow"><div class="ig-col"><div class="ig-coltitle">In</div><div class="ig-chip">CMDB and service desk</div><div class="ig-chip">HR and finance</div><div class="ig-chip">Excel and CSV</div><div class="ig-chip">XML exchange</div></div><span class="ig-harrow" aria-hidden="true">→</span><div class="ig-centre"><b>EA Explorer</b><span>reviewed before it loads, safe to run again</span></div><span class="ig-harrow" aria-hidden="true">→</span><div class="ig-col"><div class="ig-coltitle">Out</div><div class="ig-chip">OData for Power BI and Excel</div><div class="ig-chip">REST API</div><div class="ig-chip">Webhooks</div></div></div></div>
+        <div class="sc-diagram" role="img" aria-label="Data in from the systems you have; the architecture back out"><div class="ig-hubrow"><div class="ig-col in"><div class="ig-coltitle">In</div><div class="ig-chip"><span aria-hidden="true">🖥️</span>CMDB and service desk</div><div class="ig-chip"><span aria-hidden="true">👩‍💼</span>HR and finance</div><div class="ig-chip"><span aria-hidden="true">📄</span>Excel and CSV</div><div class="ig-chip"><span aria-hidden="true">🧾</span>XML exchange</div></div><span class="ig-harrow" aria-hidden="true">→</span><div class="ig-centre"><span class="ig-cicon" aria-hidden="true">🏛️</span><b>EA Explorer</b><span>reviewed before it loads, safe to run again</span></div><span class="ig-harrow" aria-hidden="true">→</span><div class="ig-col out"><div class="ig-coltitle">Out</div><div class="ig-chip"><span aria-hidden="true">📊</span>OData for Power BI and Excel</div><div class="ig-chip"><span aria-hidden="true">🔗</span>REST API</div><div class="ig-chip"><span aria-hidden="true">🔔</span>Webhooks</div></div></div></div>
         <figcaption>Data in from the systems you have; the architecture back out</figcaption>
       </figure>
     </div>
@@ -725,7 +751,7 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
         </div>
       </div>
       <figure class="sc-visual">
-        <div class="sc-diagram" role="img" aria-label="A trade-off: criteria weighted, options scored, the choice signed"><table class="ig-matrix"><thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">Option A</th><th scope="col">Option B</th></tr></thead><tbody><tr><th scope="row">Cost</th><td>5</td><td>4</td><td>2</td></tr><tr><th scope="row">Resilience</th><td>4</td><td>3</td><td>5</td></tr><tr><th scope="row">Time to deliver</th><td>3</td><td>5</td><td>3</td></tr><tr class="ig-total"><th scope="row">Weighted score</th><td></td><td class="ig-win">47 ✓</td><td>39</td></tr></tbody></table><p class="ig-note">Option A selected, the reasons kept, signed off as a decision record</p></div>
+        <div class="sc-diagram" role="img" aria-label="A trade-off: criteria weighted, options scored, the choice signed"><table class="ig-matrix"><thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">Option A</th><th scope="col">Option B</th></tr></thead><tbody><tr><th scope="row">Cost</th><td><span class="ig-weight">●●●●●</span></td><td><span class="ig-score s4">4</span></td><td><span class="ig-score s2">2</span></td></tr><tr><th scope="row">Resilience</th><td><span class="ig-weight">●●●●</span></td><td><span class="ig-score s3">3</span></td><td><span class="ig-score s5">5</span></td></tr><tr><th scope="row">Time to deliver</th><td><span class="ig-weight">●●●</span></td><td><span class="ig-score s5">5</span></td><td><span class="ig-score s3">3</span></td></tr><tr class="ig-total"><th scope="row">Weighted score</th><td></td><td class="ig-win">47 ✓</td><td>39</td></tr></tbody></table><p class="ig-note">Option A selected, the reasons kept, signed off as a decision record</p></div>
         <figcaption>A trade-off: criteria weighted, options scored, the choice signed</figcaption>
       </figure>
     </div>
