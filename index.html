@@ -168,7 +168,11 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 0 0 6px; letter-spacing: -.01e
 .sc-tabs [role="tab"]:focus-visible, .sc-panel:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .sc-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; align-items: start;
   background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
-.sc-panel[hidden] { display: none; }
+/* every panel in one place, the tallest setting the height, so choosing another never moves the page (owner, 13:03) */
+.sc-panels { display: grid; }
+.sc-panels > .sc-panel { grid-area: 1 / 1; }
+.sc-panel[hidden] { display: grid; visibility: hidden; }
+.sc-visual { align-self: center; }
 .sc-text h3 { margin: 0 0 8px; font-size: 24px; }
 .sc-sum { margin: 0 0 14px; color: var(--quiet); font-size: 16px; }
 .sc-text ul { margin: 0 0 16px; padding-left: 18px; color: var(--quiet); font-size: 14.5px; }
@@ -619,6 +623,7 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
       <button type="button" role="tab" id="sc-tab-connectors" aria-controls="sc-connectors" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔌</span> Connectors</button>
       <button type="button" role="tab" id="sc-tab-tradeoffs" aria-controls="sc-tradeoffs" aria-selected="false" tabindex="-1"><span aria-hidden="true">⚖️</span> Trade-offs</button>
     </div>
+    <div class="sc-panels">
     <div class="sc-panel" role="tabpanel" id="sc-practice" aria-labelledby="sc-tab-practice" tabindex="0">
       <div class="sc-text">
         <h3>Set up the practice</h3>
@@ -785,7 +790,9 @@ html[data-theme="high-contrast"] .menu-list a:hover { text-decoration: underline
         <figcaption>A trade-off, on the sample project&#x27;s TO-001</figcaption>
       </figure>
     </div>
-    <noscript><style>.sc-panel[hidden] { display: grid !important; margin-top: 18px; } .sc-tabs { display: none; }</style></noscript>
+    </div>
+    <noscript><style>.sc-panels { display: block; } .sc-panel[hidden] { visibility: visible; margin-top: 18px; }
+      .sc-tabs { display: none; }</style></noscript>
   </div>
 </section>
 
